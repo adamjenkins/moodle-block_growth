@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/notracking
+
+    Shown to teachers when the course has no activity completion to grow from.
+    Students see nothing.
+
+    Context variables required for this template:
+    * enabledsite - whether completion tracking is enabled for the site
+    * editurl - course settings page, if the viewer may edit the course
+
+    Example context (json):
+    {
+        "enabledsite": true,
+        "editurl": "https://example.com/course/edit.php?id=2"
+    }
+}}
+<div class="block-growth-notracking">
+    <p>{{#str}}notracking, block_growth{{/str}}</p>
+    {{#enabledsite}}
+    <p class="mb-0">{{#str}}notracking_howto, block_growth{{/str}}</p>
+    {{#editurl}}<p class="mb-0 mt-1"><a href="{{editurl}}">{{#str}}editcoursesettings, block_growth{{/str}}</a></p>{{/editurl}}
+    {{/enabledsite}}
+    {{^enabledsite}}
+    <p class="mb-0">{{#str}}notracking_site, block_growth{{/str}}</p>
+    {{/enabledsite}}
+</div>

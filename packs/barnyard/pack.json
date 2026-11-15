@@ -1,0 +1,95 @@
+{
+    "name": "Barnyard",
+    "stages": [
+        {
+            "key": "egg",
+            "name": "Egg"
+        },
+        {
+            "key": "hatching",
+            "name": "Hatching egg"
+        },
+        {
+            "key": "chick",
+            "name": "Chick"
+        },
+        {
+            "key": "youngchicken",
+            "name": "Young chicken"
+        },
+        {
+            "key": "chicken",
+            "name": "Full-grown chicken"
+        }
+    ],
+    "thresholds": {
+        "chick": 34,
+        "youngchicken": 67
+    },
+    "haslapsed": true,
+    "scene": {
+        "name": "Barnyard",
+        "slots": [
+            {
+                "x": 0.1,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.3,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.5,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.7,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.9,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.2,
+                "y": 0.72,
+                "scale": 0.72
+            },
+            {
+                "x": 0.4,
+                "y": 0.72,
+                "scale": 0.72
+            },
+            {
+                "x": 0.6,
+                "y": 0.72,
+                "scale": 0.72
+            },
+            {
+                "x": 0.8,
+                "y": 0.72,
+                "scale": 0.72
+            },
+            {
+                "x": 0.15,
+                "y": 0.92,
+                "scale": 1.0
+            },
+            {
+                "x": 0.5,
+                "y": 0.92,
+                "scale": 1.0
+            },
+            {
+                "x": 0.85,
+                "y": 0.92,
+                "scale": 1.0
+            }
+        ]
+    }
+}

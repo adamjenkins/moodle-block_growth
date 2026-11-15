@@ -1,0 +1,62 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/overview
+
+    The class overview page: stage counts, then a grid of the students' plants.
+
+    Context variables required for this template:
+    * students - number of tracked students in the chosen group
+    * counts - list of {stagekey, name, count}
+    * hasplants - whether this page has any plants
+    * plants - list of {plant}, rendered block_growth/plant HTML
+
+    Example context (json):
+    {
+        "students": 1,
+        "counts": [{"stagekey": "seed", "name": "Seed", "count": 1}],
+        "hasplants": true,
+        "plants": [
+            {"plant": "<div class=\"block-growth-plant\"><p>0 of 4 activities complete</p></div>"}
+        ]
+    }
+}}
+<div class="block-growth-overview">
+    <p>{{#str}}overviewintro, block_growth{{/str}}</p>
+    <h3 class="h5">{{#str}}classsummary, block_growth{{/str}}</h3>
+    <table class="table table-sm w-auto generaltable">
+        <thead>
+            <tr><th scope="col">{{#str}}stage, block_growth{{/str}}</th><th scope="col">{{#str}}students, block_growth{{/str}}</th></tr>
+        </thead>
+        <tbody>
+            {{#counts}}
+            <tr><th scope="row">{{name}}</th><td>{{count}}</td></tr>
+            {{/counts}}
+        </tbody>
+    </table>
+    {{#hasplants}}
+    <h3 class="h5">{{#str}}studentplants, block_growth{{/str}}</h3>
+    <ul class="block-growth-grid block-growth-overview-grid list-unstyled">
+        {{#plants}}
+        <li>{{{plant}}}</li>
+        {{/plants}}
+    </ul>
+    {{/hasplants}}
+    {{^hasplants}}
+    <p>{{#str}}nostudents, block_growth{{/str}}</p>
+    {{/hasplants}}
+</div>

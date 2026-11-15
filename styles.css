@@ -1,0 +1,206 @@
+.block-growth-plant {
+    position: relative;
+    text-align: center;
+}
+
+.block-growth-art {
+    display: flex;
+    justify-content: center;
+}
+
+.block-growth-svg {
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.block-growth-compact .block-growth-svg {
+    width: 72px;
+}
+
+.block-growth-text {
+    margin-top: 0.25rem;
+}
+
+.block-growth-progress {
+    font-weight: bold;
+}
+
+.block-growth-compact .block-growth-progress {
+    font-weight: normal;
+}
+
+.block-growth-compact .block-growth-text {
+    font-size: 0.875em;
+}
+
+.block-growth-stage,
+.block-growth-sections,
+.block-growth-wilt {
+    font-size: 0.875em;
+}
+
+.block-growth-wilt {
+    font-style: italic;
+}
+
+/* Gentle droop: a slight lean and a little less colour, never less growth. */
+.block-growth-svg .block-growth-foliage {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+}
+
+.block-growth-svg.block-growth-lapsed .block-growth-foliage {
+    transform: rotate(4deg) scaleY(0.95);
+    filter: saturate(0.6);
+}
+
+.block-growth-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 1rem;
+}
+
+.block-growth-overview-grid > li,
+.block-growth-dashboard .block-growth-grid > li {
+    padding: 0.5rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 0.5rem;
+}
+
+.block-growth-summary ul {
+    margin-top: 0.25rem;
+}
+
+/* Course-completion celebration. Petals fall only when motion is welcome. */
+.block-growth-celebration {
+    position: relative;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.block-growth-celebration-text {
+    position: relative;
+    font-weight: bold;
+}
+
+.block-growth-petals {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .block-growth-svg .block-growth-grow {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: block-growth-grow 900ms ease-out backwards;
+    }
+
+    .block-growth-svg.block-growth-lapsed .block-growth-foliage {
+        transition: transform 600ms ease-in-out;
+    }
+
+    .block-growth-petals {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .block-growth-petals span {
+        position: absolute;
+        top: -10px;
+        width: 8px;
+        height: 6px;
+        border-radius: 60% 0;
+        background: #f4a6c6;
+        animation: block-growth-fall 4000ms linear 3 backwards;
+    }
+
+    .block-growth-petals span:nth-child(1) {
+        left: 5%;
+        animation-delay: 0ms;
+    }
+
+    .block-growth-petals span:nth-child(2) {
+        left: 14%;
+        animation-delay: 1200ms;
+    }
+
+    .block-growth-petals span:nth-child(3) {
+        left: 23%;
+        animation-delay: 600ms;
+    }
+
+    .block-growth-petals span:nth-child(4) {
+        left: 32%;
+        animation-delay: 2000ms;
+    }
+
+    .block-growth-petals span:nth-child(5) {
+        left: 41%;
+        animation-delay: 300ms;
+    }
+
+    .block-growth-petals span:nth-child(6) {
+        left: 50%;
+        animation-delay: 1600ms;
+    }
+
+    .block-growth-petals span:nth-child(7) {
+        left: 59%;
+        animation-delay: 900ms;
+    }
+
+    .block-growth-petals span:nth-child(8) {
+        left: 68%;
+        animation-delay: 2400ms;
+    }
+
+    .block-growth-petals span:nth-child(9) {
+        left: 77%;
+        animation-delay: 100ms;
+    }
+
+    .block-growth-petals span:nth-child(10) {
+        left: 86%;
+        animation-delay: 1400ms;
+    }
+
+    .block-growth-petals span:nth-child(11) {
+        left: 93%;
+        animation-delay: 700ms;
+    }
+
+    .block-growth-petals span:nth-child(12) {
+        left: 45%;
+        animation-delay: 2800ms;
+    }
+}
+
+@keyframes block-growth-grow {
+    from {
+        transform: scale(0.8);
+        opacity: 0.4;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes block-growth-fall {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(20px, 140px) rotate(300deg);
+        opacity: 0;
+    }
+}

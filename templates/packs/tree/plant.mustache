@@ -1,0 +1,159 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/tree/plant
+
+    The "Tree" pack: one student as a plant, one layer per growth stage.
+
+    Each pack's plant template receives the context below and draws a decorative
+    (aria-hidden) SVG with viewBox 0 0 120 140, the figure's bottom centre at
+    (60, 126). Other plugins render it through \block_growth\api::get_course_pack().
+    Here the growing parts carry class "block-growth-foliage", which the lapsed
+    state droops, and "block-growth-grow", which grows in on page load.
+
+    Context variables required for this template:
+    * plantid - unique id prefix for SVG ids
+    * stage - stage number, 0 (seed) to 5 (full tree)
+    * stagekey - stage key
+    * lapsed - whether the student has lapsed (gentle wilting)
+    * isseed, issprout, isseedling, issapling, isyoungtree, isfulltree - the current stage
+    * atleastseed ... atleastfulltree - stage reached or passed
+    * flower1 ... flower8 - completed-section flowers to draw
+
+    Example context (json):
+    {
+        "plantid": "block-growth-art1",
+        "stage": 4,
+        "stagekey": "youngtree",
+        "lapsed": false,
+        "isseed": false, "issprout": false, "isseedling": false,
+        "issapling": false, "isyoungtree": true, "isfulltree": false,
+        "atleastseed": true, "atleastsprout": true, "atleastseedling": true,
+        "atleastsapling": true, "atleastyoungtree": true, "atleastfulltree": false,
+        "flower1": true, "flower2": true, "flower3": false, "flower4": false,
+        "flower5": false, "flower6": false, "flower7": false, "flower8": false
+    }
+}}
+<svg class="block-growth-svg{{#lapsed}} block-growth-lapsed{{/lapsed}}" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <g id="{{plantid}}-flower">
+            <circle cx="0" cy="-3" r="2.4" fill="#f4a6c6"/>
+            <circle cx="2.9" cy="-0.9" r="2.4" fill="#f4a6c6"/>
+            <circle cx="1.8" cy="2.4" r="2.4" fill="#f4a6c6"/>
+            <circle cx="-1.8" cy="2.4" r="2.4" fill="#f4a6c6"/>
+            <circle cx="-2.9" cy="-0.9" r="2.4" fill="#f4a6c6"/>
+            <circle cx="0" cy="0" r="1.6" fill="#f7d046"/>
+        </g>
+    </defs>
+    <ellipse class="block-growth-soil" cx="60" cy="126" rx="48" ry="10" fill="#8b5a2b"/>
+    <path d="M14 124 q46 -9 92 0" fill="none" stroke="#6b9e3c" stroke-width="2" stroke-linecap="round"/>
+
+    {{#isseed}}
+    <g class="block-growth-grow">
+        <ellipse cx="60" cy="119" rx="6" ry="4" fill="#9b6b3f" stroke="#5e3b1c" stroke-width="1"/>
+        <path d="M57 118 q3 -2 6 0" fill="none" stroke="#c89a6a" stroke-width="1" stroke-linecap="round"/>
+    </g>
+    {{/isseed}}
+
+    {{#issprout}}
+    <g class="block-growth-foliage block-growth-grow">
+        <path d="M60 122 Q59 112 60 102" fill="none" stroke="#4a8c2a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M60 106 q-11 -8 -15 1 q8 5 15 -1 z" fill="#6cbf3f"/>
+        <path d="M60 103 q11 -8 15 1 q-8 5 -15 -1 z" fill="#5aad35"/>
+    </g>
+    {{/issprout}}
+
+    {{#isseedling}}
+    <g class="block-growth-foliage block-growth-grow">
+        <path d="M60 122 Q58 104 60 84" fill="none" stroke="#4a8c2a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M60 110 q-14 -9 -19 2 q10 6 19 -2 z" fill="#6cbf3f"/>
+        <path d="M60 104 q14 -9 19 2 q-10 6 -19 -2 z" fill="#5aad35"/>
+        <path d="M60 94 q-12 -9 -16 1 q8 6 16 -1 z" fill="#5aad35"/>
+        <path d="M60 88 q12 -10 17 0 q-9 6 -17 0 z" fill="#6cbf3f"/>
+    </g>
+    {{/isseedling}}
+
+    {{#issapling}}
+    <g class="block-growth-foliage block-growth-grow">
+        <path d="M60 123 Q59 96 60 70" fill="none" stroke="#7a4f2a" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M60 92 q-8 -4 -12 -10" fill="none" stroke="#7a4f2a" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="47" cy="72" r="13" fill="#4f9a34"/>
+        <circle cx="73" cy="72" r="13" fill="#4f9a34"/>
+        <circle cx="60" cy="60" r="19" fill="#5aad35"/>
+        <circle cx="54" cy="54" r="7" fill="#7cc95a" opacity="0.6"/>
+    </g>
+    {{/issapling}}
+
+    {{#isyoungtree}}
+    <g class="block-growth-foliage block-growth-grow">
+        <path d="M54 124 Q58 96 58 60 L62 60 Q62 96 66 124 Z" fill="#7a4f2a"/>
+        <path d="M59 88 q-12 -4 -18 -14 M61 82 q12 -4 17 -13" fill="none" stroke="#7a4f2a" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="38" cy="62" r="17" fill="#43892c"/>
+        <circle cx="82" cy="62" r="17" fill="#43892c"/>
+        <circle cx="60" cy="68" r="18" fill="#4f9a34"/>
+        <circle cx="60" cy="46" r="24" fill="#5aad35"/>
+        <circle cx="52" cy="38" r="9" fill="#7cc95a" opacity="0.6"/>
+    </g>
+    {{/isyoungtree}}
+
+    {{#isfulltree}}
+    <g class="block-growth-foliage block-growth-grow">
+        <path d="M52 124 Q57 96 57 56 L63 56 Q63 96 68 124 Z" fill="#6e4524"/>
+        <path d="M58 86 q-14 -4 -22 -16 M62 80 q14 -4 21 -15" fill="none" stroke="#6e4524" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="32" cy="60" r="20" fill="#3f8a2b"/>
+        <circle cx="88" cy="60" r="20" fill="#3f8a2b"/>
+        <circle cx="60" cy="68" r="21" fill="#4a9832"/>
+        <circle cx="60" cy="40" r="29" fill="#55a937"/>
+        <circle cx="50" cy="30" r="10" fill="#7cc95a" opacity="0.6"/>
+        <g class="block-growth-blossom">
+            <circle cx="40" cy="44" r="3" fill="#fbd3e4"/>
+            <circle cx="72" cy="30" r="3" fill="#fbd3e4"/>
+            <circle cx="82" cy="56" r="3" fill="#fbd3e4"/>
+            <circle cx="30" cy="64" r="3" fill="#fbd3e4"/>
+            <circle cx="58" cy="20" r="3" fill="#fbd3e4"/>
+            <circle cx="64" cy="58" r="3" fill="#fbd3e4"/>
+            <circle cx="92" cy="70" r="3" fill="#fbd3e4"/>
+            <circle cx="46" cy="72" r="3" fill="#fbd3e4"/>
+        </g>
+    </g>
+    {{/isfulltree}}
+
+    {{#atleastsapling}}
+    <g class="block-growth-flowers block-growth-foliage">
+        {{#flower1}}<use href="#{{plantid}}-flower" x="52" y="58"/>{{/flower1}}
+        {{#flower2}}<use href="#{{plantid}}-flower" x="68" y="54"/>{{/flower2}}
+        {{#flower3}}<use href="#{{plantid}}-flower" x="60" y="68"/>{{/flower3}}
+        {{#flower4}}<use href="#{{plantid}}-flower" x="46" y="72"/>{{/flower4}}
+        {{#flower5}}<use href="#{{plantid}}-flower" x="74" y="70"/>{{/flower5}}
+        {{#flower6}}<use href="#{{plantid}}-flower" x="60" y="47"/>{{/flower6}}
+        {{#flower7}}<use href="#{{plantid}}-flower" x="50" y="66"/>{{/flower7}}
+        {{#flower8}}<use href="#{{plantid}}-flower" x="70" y="62"/>{{/flower8}}
+    </g>
+    {{/atleastsapling}}
+    {{^atleastsapling}}
+    <g class="block-growth-flowers">
+        {{#flower1}}<path d="M24 123 v-7" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="24" y="114"/>{{/flower1}}
+        {{#flower2}}<path d="M96 123 v-7" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="96" y="114"/>{{/flower2}}
+        {{#flower3}}<path d="M34 123 v-9" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="34" y="112"/>{{/flower3}}
+        {{#flower4}}<path d="M86 123 v-9" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="86" y="112"/>{{/flower4}}
+        {{#flower5}}<path d="M44 124 v-6" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="44" y="116"/>{{/flower5}}
+        {{#flower6}}<path d="M76 124 v-6" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="76" y="116"/>{{/flower6}}
+        {{#flower7}}<path d="M16 124 v-6" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="16" y="116"/>{{/flower7}}
+        {{#flower8}}<path d="M104 124 v-6" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="104" y="116"/>{{/flower8}}
+    </g>
+    {{/atleastsapling}}
+</svg>

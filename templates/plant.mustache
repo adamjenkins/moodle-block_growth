@@ -1,0 +1,81 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/plant
+
+    One plant with the text that states its progress. The art is decorative
+    (aria-hidden); the text carries the meaning, so nothing relies on the picture
+    or its colours.
+
+    Context variables required for this template:
+    * stage - stage number, 0 (seed) to 5 (full tree)
+    * stagekey - stage key, used as a CSS class
+    * text - progress text, e.g. "You've grown: 7 of 12 activities complete"
+    * stagetext - e.g. "Stage: sapling"
+    * sectionstext - completed sections line, or empty
+    * wilted - whether the student has lapsed (the plant droops, the chicken is a duck)
+    * wiltedtext - the pack's encouragement shown when lapsed
+    * label - name of the student or course, for plants shown in a list
+    * url - link for the label
+    * compact - smaller plant, in a list
+    * celebrate - show the course-completion celebration
+    * celebrationtext - the pack's celebration message
+    * pack - theme pack id
+    * preference - preference that dismisses the celebration
+    * art - rendered SVG from the plant set template
+
+    Example context (json):
+    {
+        "stage": 3,
+        "stagekey": "sapling",
+        "text": "You've grown: 7 of 12 activities complete",
+        "stagetext": "Stage: sapling",
+        "sectionstext": "Sections complete: 1",
+        "wilted": false,
+        "wiltedtext": "",
+        "label": "",
+        "url": "",
+        "compact": false,
+        "celebrate": false,
+        "celebrationtext": "",
+        "pack": "tree",
+        "preference": "block_growth_celebrated_2",
+        "art": "<svg viewBox=\"0 0 120 140\" aria-hidden=\"true\"></svg>"
+    }
+}}
+<div class="block-growth-plant block-growth-pack-{{pack}} block-growth-stage-{{stagekey}}{{#wilted}} block-growth-wilted{{/wilted}}{{#compact}} block-growth-compact{{/compact}}" data-stage="{{stage}}">
+    {{#celebrate}}
+    <div class="block-growth-celebration" data-region="block_growth-celebration">
+        <div class="block-growth-petals" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="block-growth-celebration-text mb-1">{{celebrationtext}}</p>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="block_growth-dismiss" data-preference="{{preference}}">{{#str}}dismiss, block_growth{{/str}}</button>
+    </div>
+    {{/celebrate}}
+    <div class="block-growth-art">{{{art}}}</div>
+    <div class="block-growth-text">
+        {{#label}}
+            <p class="block-growth-label mb-0">{{#url}}<a href="{{url}}">{{label}}</a>{{/url}}{{^url}}<strong>{{label}}</strong>{{/url}}</p>
+        {{/label}}
+        <p class="block-growth-progress mb-0">{{text}}</p>
+        <p class="block-growth-stage mb-0">{{stagetext}}</p>
+        {{#sectionstext}}<p class="block-growth-sections mb-0">{{sectionstext}}</p>{{/sectionstext}}
+        {{#wilted}}<p class="block-growth-wilt mb-0">{{wiltedtext}}</p>{{/wilted}}
+    </div>
+</div>

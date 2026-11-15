@@ -1,0 +1,62 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/barnyard/scene
+
+    The "Barnyard" pack's shared scene: a barn, a chicken coop and a fenced yard.
+    A decorative (aria-hidden) SVG background that uses no ids; other plugins
+    place students on it at the pack's scene slots.
+
+    Context variables required for this template:
+    * width - width in px
+    * height - height in px
+
+    Example context (json):
+    {
+        "width": 600,
+        "height": 300
+    }
+}}
+<svg class="block-growth-scene block-growth-scene-barnyard" viewBox="0 0 600 300" width="{{width}}" height="{{height}}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="600" height="300" fill="#d6ecf7"/>
+    <circle cx="80" cy="50" r="24" fill="#ffe28a"/>
+    <path d="M0 140 q150 -30 300 -10 q150 -20 300 0 v170 h-600 z" fill="#b5d68f"/>
+    <g>
+        <rect x="400" y="70" width="140" height="80" fill="#b83a2e"/>
+        <path d="M390 74 l80 -46 l80 46 z" fill="#8f2a22"/>
+        <rect x="448" y="100" width="44" height="50" fill="#f3e9d6"/>
+        <path d="M448 100 l44 50 M492 100 l-44 50" stroke="#b83a2e" stroke-width="4"/>
+        <rect x="458" y="50" width="24" height="18" fill="#f3e9d6"/>
+    </g>
+    <g>
+        <rect x="70" y="110" width="80" height="44" fill="#d9a35b"/>
+        <path d="M62 112 l48 -26 l48 26 z" fill="#9c6a32"/>
+        <rect x="100" y="128" width="20" height="26" fill="#5b3b1d"/>
+        <path d="M120 154 l20 0 l-26 14" stroke="#9c6a32" stroke-width="3" fill="none"/>
+    </g>
+    <path d="M0 165 q150 -20 300 -5 q150 15 300 -5 v145 h-600 z" fill="#c6a96b"/>
+    <g stroke="#f5f0e4" stroke-width="5" stroke-linecap="round">
+        <path d="M0 168 h600"/><path d="M0 186 h600"/>
+        <path d="M20 160 v34 M80 160 v34 M140 160 v34 M200 160 v34 M260 160 v34 M320 160 v34 M380 160 v34 M440 160 v34 M500 160 v34 M560 160 v34"/>
+    </g>
+    <g fill="#e8c766" stroke="#c9a540" stroke-width="2">
+        <rect x="20" y="250" width="50" height="30" rx="4"/><rect x="530" y="245" width="50" height="34" rx="4"/>
+    </g>
+    <g fill="#b0905a" opacity="0.5">
+        <ellipse cx="200" cy="275" rx="30" ry="5"/><ellipse cx="380" cy="285" rx="40" ry="5"/>
+    </g>
+</svg>

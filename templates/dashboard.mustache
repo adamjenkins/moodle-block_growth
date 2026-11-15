@@ -1,0 +1,45 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/dashboard
+
+    The Dashboard: one small plant per enrolled course with completion tracking.
+
+    Context variables required for this template:
+    * empty - no course has anything to grow from
+    * plants - list of {plant}, rendered block_growth/plant HTML
+
+    Example context (json):
+    {
+        "empty": false,
+        "plants": [
+            {"plant": "<div class=\"block-growth-plant\"><p>3 of 4 activities complete</p></div>"}
+        ]
+    }
+}}
+<div class="block-growth-dashboard">
+    {{#empty}}
+    <p class="mb-0">{{#str}}nocourses, block_growth{{/str}}</p>
+    {{/empty}}
+    {{^empty}}
+    <ul class="block-growth-grid list-unstyled mb-0">
+        {{#plants}}
+        <li>{{{plant}}}</li>
+        {{/plants}}
+    </ul>
+    {{/empty}}
+</div>

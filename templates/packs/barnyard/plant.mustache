@@ -1,0 +1,156 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/barnyard/plant
+
+    The "Barnyard" pack: one student as a bird, from egg to full-grown chicken.
+    A lapsed student turns into a duck (a duckling while small) until they
+    complete something again. Decorative (aria-hidden) SVG, viewBox 0 0 120 140,
+    the figure's bottom centre at (60, 126).
+
+    Context variables required for this template:
+    * plantid - unique id prefix for SVG ids
+    * stage - stage number, 0 (egg) to 4 (full-grown chicken)
+    * stagekey - stage key
+    * lapsed - whether the student has lapsed (draws a duck)
+    * isegg, ishatching, ischick, isyoungchicken, ischicken - the current stage
+    * atleastegg ... atleastchicken - stage reached or passed
+    * flower1 ... flower8 - completed-section flowers to draw
+
+    Example context (json):
+    {
+        "plantid": "block-growth-art2",
+        "stage": 2,
+        "stagekey": "chick",
+        "lapsed": false,
+        "isegg": false, "ishatching": false, "ischick": true,
+        "isyoungchicken": false, "ischicken": false,
+        "atleastegg": true, "atleasthatching": true, "atleastchick": true,
+        "atleastyoungchicken": false, "atleastchicken": false,
+        "flower1": true, "flower2": false, "flower3": false, "flower4": false,
+        "flower5": false, "flower6": false, "flower7": false, "flower8": false
+    }
+}}
+<svg class="block-growth-svg{{#lapsed}} block-growth-lapsed{{/lapsed}}" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <g id="{{plantid}}-flower">
+            <circle cx="0" cy="-3" r="2.4" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.4"/>
+            <circle cx="2.9" cy="-0.9" r="2.4" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.4"/>
+            <circle cx="1.8" cy="2.4" r="2.4" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.4"/>
+            <circle cx="-1.8" cy="2.4" r="2.4" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.4"/>
+            <circle cx="-2.9" cy="-0.9" r="2.4" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.4"/>
+            <circle cx="0" cy="0" r="1.6" fill="#f7d046"/>
+        </g>
+    </defs>
+    <ellipse cx="60" cy="126" rx="48" ry="10" fill="#7fae4a"/>
+    <ellipse cx="60" cy="124" rx="26" ry="6" fill="#d9b45a"/>
+    <path d="M36 124 l8 -3 M48 125 l6 -4 M66 125 l7 -4 M78 124 l6 -3" stroke="#b8923c" stroke-width="1.2" stroke-linecap="round"/>
+
+    {{#isegg}}
+    <g class="block-growth-grow">
+        <ellipse cx="60" cy="110" rx="11" ry="14" fill="#fdf8ee" stroke="#c9b99a" stroke-width="1"/>
+        <ellipse cx="56" cy="104" rx="3" ry="4" fill="#ffffff" opacity="0.8"/>
+    </g>
+    {{/isegg}}
+
+    {{^lapsed}}
+    {{#ishatching}}
+    <g class="block-growth-grow">
+        <path d="M49 110 a11 14 0 0 0 22 0 l-4 -3 l-3 4 l-4 -5 l-3 5 l-4 -4 z" fill="#fdf8ee" stroke="#c9b99a" stroke-width="1"/>
+        <path d="M50 104 a11 13 0 0 1 20 0 l-3 3 l-3 -3 l-4 4 l-3 -4 l-4 3 z" fill="#fdf8ee" stroke="#c9b99a" stroke-width="1" transform="translate(0 -5) rotate(-8 60 100)"/>
+        <circle cx="60" cy="102" r="6" fill="#ffd84a"/>
+        <circle cx="62" cy="100" r="1" fill="#3a2a1a"/>
+        <path d="M65 102 l4 1 l-4 1.5 z" fill="#f08a24"/>
+    </g>
+    {{/ishatching}}
+    {{#ischick}}
+    <g class="block-growth-grow">
+        <path d="M56 124 v-4 M64 124 v-4" stroke="#f08a24" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="60" cy="108" r="13" fill="#ffd84a"/>
+        <circle cx="67" cy="93" r="9" fill="#ffd84a"/>
+        <path d="M52 106 q-6 2 -4 8 q5 -1 6 -5 z" fill="#f4c430"/>
+        <circle cx="70" cy="91" r="1.4" fill="#3a2a1a"/>
+        <path d="M75 93 l6 1.5 l-6 2 z" fill="#f08a24"/>
+    </g>
+    {{/ischick}}
+    {{#isyoungchicken}}
+    <g class="block-growth-grow">
+        <path d="M54 124 v-9 M64 124 v-9 M51 124 h6 M61 124 h6" stroke="#f08a24" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M36 98 q-4 -12 6 -14 q-2 8 4 10 z" fill="#c98b4a"/>
+        <ellipse cx="58" cy="101" rx="21" ry="16" fill="#e8b878"/>
+        <path d="M70 92 q6 -10 2 -16" fill="none" stroke="#e8b878" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="75" cy="74" r="9" fill="#e8b878"/>
+        <path d="M71 66 q2 -4 4 0 q2 -4 4 0" fill="#d9453a"/>
+        <circle cx="78" cy="72" r="1.5" fill="#3a2a1a"/>
+        <path d="M83 74 l6 1.5 l-6 2 z" fill="#f08a24"/>
+        <path d="M46 100 q8 8 18 2" fill="none" stroke="#c98b4a" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    {{/isyoungchicken}}
+    {{/lapsed}}
+
+    {{#ischicken}}
+    <g class="block-growth-grow">
+        <path d="M52 124 v-12 M64 124 v-12 M48 124 h8 M60 124 h8" stroke="#f08a24" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M30 90 q-10 -22 4 -30 q0 12 8 16 q-4 -16 8 -20 q-2 14 4 20 z" fill="#2f5d3a"/>
+        <path d="M32 92 q-6 -16 6 -22 q0 10 6 14 z" fill="#8a3b2a"/>
+        <ellipse cx="56" cy="96" rx="27" ry="20" fill="#fbfaf5" stroke="#d8d2c4" stroke-width="1"/>
+        <path d="M72 88 q8 -12 4 -22" fill="none" stroke="#fbfaf5" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="80" cy="62" r="11" fill="#fbfaf5" stroke="#d8d2c4" stroke-width="1"/>
+        <path d="M73 53 q2 -6 5 -1 q2 -6 5 -1 q3 -5 5 1 q-7 3 -15 1 z" fill="#d9453a"/>
+        <path d="M86 68 q2 7 -2 8 q-2 -3 0 -8 z" fill="#d9453a"/>
+        <circle cx="83" cy="60" r="1.7" fill="#3a2a1a"/>
+        <path d="M90 62 l7 2 l-7 2.5 z" fill="#f08a24"/>
+        <path d="M42 94 q10 10 24 2" fill="none" stroke="#d8d2c4" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    {{/ischicken}}
+
+    {{#lapsed}}{{#atleasthatching}}{{^ischicken}}
+    {{^atleastyoungchicken}}
+    <g class="block-growth-duck">
+        <path d="M56 124 v-3 M63 124 v-3" stroke="#f08a24" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="58" cy="112" rx="14" ry="9" fill="#ffe066"/>
+        <circle cx="68" cy="99" r="7.5" fill="#ffe066"/>
+        <circle cx="70" cy="97" r="1.3" fill="#3a2a1a"/>
+        <rect x="73" y="99" width="9" height="3.5" rx="1.7" fill="#f08a24"/>
+    </g>
+    {{/atleastyoungchicken}}
+    {{#atleastyoungchicken}}
+    <g class="block-growth-duck">
+        <path d="M54 124 v-6 M64 124 v-6 M50 124 h7 M60 124 h7" stroke="#f08a24" stroke-width="2" stroke-linecap="round"/>
+        <path d="M34 104 q-6 -8 2 -10 z" fill="#f2efe6"/>
+        <ellipse cx="56" cy="106" rx="22" ry="13" fill="#f2efe6" stroke="#cfc9ba" stroke-width="1"/>
+        <path d="M44 104 q10 6 22 0" fill="none" stroke="#a9a08c" stroke-width="2" stroke-linecap="round"/>
+        <path d="M72 100 q4 -8 2 -14" fill="none" stroke="#2e7d4f" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="76" cy="82" r="9" fill="#2e7d4f"/>
+        <path d="M70 92 h10" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="78" cy="80" r="1.5" fill="#111111"/>
+        <rect x="83" y="82" width="11" height="4.5" rx="2.2" fill="#f08a24"/>
+    </g>
+    {{/atleastyoungchicken}}
+    {{/ischicken}}{{/atleasthatching}}{{/lapsed}}
+
+    <g class="block-growth-flowers">
+        {{#flower1}}<path d="M24 123 v-7" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="24" y="114"/>{{/flower1}}
+        {{#flower2}}<path d="M96 123 v-7" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="96" y="114"/>{{/flower2}}
+        {{#flower3}}<path d="M30 124 v-9" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="30" y="113"/>{{/flower3}}
+        {{#flower4}}<path d="M90 124 v-9" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="90" y="113"/>{{/flower4}}
+        {{#flower5}}<path d="M18 125 v-6" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="18" y="117"/>{{/flower5}}
+        {{#flower6}}<path d="M102 125 v-6" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="102" y="117"/>{{/flower6}}
+        {{#flower7}}<path d="M12 126 v-5" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="12" y="119"/>{{/flower7}}
+        {{#flower8}}<path d="M108 126 v-5" stroke="#4a8c2a" stroke-width="1.2"/><use href="#{{plantid}}-flower" x="108" y="119"/>{{/flower8}}
+    </g>
+</svg>
