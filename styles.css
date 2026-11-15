@@ -16,7 +16,7 @@
 }
 
 .block-growth-compact .block-growth-svg {
-    width: 72px;
+    width: 96px;
 }
 
 .block-growth-text {
@@ -52,13 +52,13 @@
 }
 
 .block-growth-svg.block-growth-lapsed .block-growth-foliage {
-    transform: rotate(4deg) scaleY(0.95);
-    filter: saturate(0.6);
+    transform: rotate(8deg) scaleY(0.9);
+    filter: saturate(0.5) brightness(1.05) sepia(0.25);
 }
 
 .block-growth-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
     gap: 1rem;
 }
 
