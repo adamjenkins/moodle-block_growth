@@ -41,10 +41,17 @@ A course has one set of settings: those of the first Growth block added to the c
 block in that course are ignored.
 
 - Custom label (block title; per block).
-- Theme: **Tree** (seed, sprout, seedling, sapling, young tree, full tree in bloom) or
-  **Barnyard** (egg, hatching egg, chick, young chicken, full-grown chicken).
+- Theme, one of eight:
+  - **Tree**: seed, sprout, seedling, sapling, young tree, full tree in bloom.
+  - **Barnyard**: egg, hatching egg, chick, young chicken, full-grown chicken.
+  - **Butterfly meadow**: butterfly egg, caterpillar, fat caterpillar, chrysalis, butterfly.
+  - **Coral reef**: polyp, coral bud, branching coral, coral with fish, reef with sea turtle.
+  - **City skyline**: empty plot, foundations, small house, apartment block, skyscraper.
+  - **Dragon's nest**: dragon egg, cracking egg, hatchling, young dragon, grown dragon.
+  - **Space colony**: bare rock, landing pod, dome, domes and rover, glowing colony.
+  - **Snowman**: snowball, two snowballs, snowman, snowman with hat and scarf, snow family.
 - Stage thresholds: the percentage of tracked activities at which each middle stage
-  is reached (tree: 25, 50, 75; barnyard: 34, 67).
+  is reached (tree: 25, 50, 75; every other theme: 34, 67).
 - Flowers for completed sections (on).
 - Gentle wilting (off): a growing student who has completed nothing for a number of
   days (14) lapses a little, and a little more after twice as many days. The tree's

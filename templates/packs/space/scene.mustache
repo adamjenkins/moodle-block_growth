@@ -1,0 +1,79 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/space/scene
+
+    The "Space colony" pack's shared scene: a friendly alien planet at night,
+    with stars, a ringed planet, distant craters and a lilac ground.
+    A decorative (aria-hidden) SVG background that uses no ids; other plugins
+    place students on it at the pack's scene slots.
+
+    Context variables required for this template:
+    * width - width in px
+    * height - height in px
+
+    Example context (json):
+    {
+        "width": 600,
+        "height": 300
+    }
+}}
+<svg class="block-growth-scene block-growth-scene-space" viewBox="0 0 600 300" width="{{width}}" height="{{height}}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="600" height="300" fill="#2e2a72"/>
+    <rect x="0" y="0" width="600" height="60" fill="#1f1a55"/>
+    <rect x="0" y="60" width="600" height="40" fill="#27226a"/>
+    <g fill="#ffffff">
+        <circle cx="30" cy="20" r="1.4"/><circle cx="72" cy="48" r="1"/><circle cx="118" cy="14" r="1.6"/>
+        <circle cx="160" cy="70" r="1"/><circle cx="205" cy="30" r="1.3"/><circle cx="250" cy="82" r="0.9"/>
+        <circle cx="292" cy="18" r="1.5"/><circle cx="338" cy="56" r="1"/><circle cx="380" cy="26" r="1.2"/>
+        <circle cx="420" cy="96" r="0.9"/><circle cx="540" cy="22" r="1.4"/><circle cx="578" cy="64" r="1"/>
+        <circle cx="96" cy="100" r="0.9"/><circle cx="318" cy="104" r="1"/><circle cx="560" cy="110" r="0.9"/>
+        <circle cx="12" cy="86" r="1"/><circle cx="232" cy="120" r="0.8"/>
+    </g>
+    <g fill="#ffe9a8">
+        <path d="M140 40 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z"/>
+        <path d="M356 86 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5 z"/>
+        <path d="M520 98 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5 z"/>
+    </g>
+    <g transform="rotate(-14 470 62)">
+        <path d="M424 62 a46 10 0 0 1 92 0" fill="none" stroke="#ffd9a8" stroke-width="4"/>
+        <circle cx="470" cy="62" r="26" fill="#f2a65a"/>
+        <path d="M446 54 q24 -6 48 0 M445 68 q25 6 50 0" fill="none" stroke="#e08a3c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M424 62 a46 10 0 0 0 92 0" fill="none" stroke="#ffd9a8" stroke-width="4"/>
+    </g>
+    <circle cx="70" cy="34" r="12" fill="#e9e4ff"/>
+    <circle cx="76" cy="30" r="11" fill="#1f1a55"/>
+    <path d="M0 150 q40 -30 90 -18 q30 -24 70 -4 q50 -26 110 0 q40 -20 80 -2 q50 -28 100 -4 q40 -18 80 2 q40 -14 70 0 v80 h-600 z" fill="#4b3d86"/>
+    <g fill="#3c3070">
+        <ellipse cx="120" cy="138" rx="18" ry="4"/><ellipse cx="300" cy="134" rx="22" ry="4"/><ellipse cx="470" cy="138" rx="16" ry="3.5"/>
+    </g>
+    <path d="M0 152 q150 -14 300 -4 q150 -12 300 2 v150 h-600 z" fill="#c8aed6"/>
+    <path d="M0 200 q150 -16 300 -2 q150 14 300 -6 v108 h-600 z" fill="#bb9fcb"/>
+    <g fill="#a988bb">
+        <ellipse cx="90" cy="178" rx="26" ry="5"/><ellipse cx="420" cy="172" rx="30" ry="5.5"/>
+        <ellipse cx="250" cy="250" rx="40" ry="7"/><ellipse cx="540" cy="262" rx="34" ry="6"/>
+    </g>
+    <g fill="#dccbe6">
+        <path d="M64 176 a26 5 0 0 1 52 0"/><path d="M390 170 a30 5.5 0 0 1 60 0"/>
+        <path d="M210 248 a40 7 0 0 1 80 0"/><path d="M506 260 a34 6 0 0 1 68 0"/>
+    </g>
+    <g fill="#8f73a3" stroke="#765c8a" stroke-width="1">
+        <path d="M30 228 q4 -8 12 -6 q6 2 4 6 z"/><path d="M168 196 q3 -6 9 -4 q4 2 3 4 z"/>
+        <path d="M352 284 q5 -9 14 -7 q7 2 5 7 z"/><path d="M470 210 q3 -6 9 -4 q4 2 3 4 z"/>
+        <path d="M580 186 q3 -6 9 -4 q3 2 2 4 z"/><path d="M120 290 q4 -7 11 -5 q5 2 4 5 z"/>
+    </g>
+</svg>

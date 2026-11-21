@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/dragon/scene
+
+    The "Dragon's nest" pack's shared scene: a rocky mountain valley at golden
+    hour, with distant purple peaks and a cave mouth.
+    A decorative (aria-hidden) SVG background that uses no ids; other plugins
+    place students on it at the pack's scene slots.
+
+    Context variables required for this template:
+    * width - width in px
+    * height - height in px
+
+    Example context (json):
+    {
+        "width": 600,
+        "height": 300
+    }
+}}
+<svg class="block-growth-scene block-growth-scene-dragon" viewBox="0 0 600 300" width="{{width}}" height="{{height}}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="600" height="300" fill="#f2b872"/>
+    <rect x="0" y="50" width="600" height="250" fill="#f6c787"/>
+    <rect x="0" y="90" width="600" height="210" fill="#f9d69e"/>
+    <rect x="0" y="120" width="600" height="180" fill="#fce4b6"/>
+    <circle cx="430" cy="118" r="46" fill="#ffe7a0" opacity="0.5"/>
+    <circle cx="430" cy="118" r="28" fill="#ffd36b"/>
+    <g fill="#f8e3c4" opacity="0.7">
+        <ellipse cx="300" cy="46" rx="60" ry="8"/><ellipse cx="520" cy="62" rx="44" ry="6"/>
+    </g>
+    <path d="M0 150 l50 -62 l34 36 l52 -70 l60 82 l46 -50 l64 66 l50 -44 l56 54 l60 -78 l58 68 l40 -34 l30 30 v152 h-600 z" fill="#a487bd"/>
+    <path d="M136 54 l-12 16 l12 -4 l12 6 z M432 82 l-14 18 l14 -4 l14 6 z" fill="#efe4f4"/>
+    <path d="M0 156 l70 -44 l60 34 l70 -52 l80 60 l60 -36 l70 46 l64 -40 l66 42 l60 -26 v156 h-600 z" fill="#7d6598"/>
+    <g>
+        <path d="M0 60 q40 -14 80 6 q46 10 66 52 q14 30 10 52 h-156 z" fill="#8c7a68"/>
+        <path d="M0 80 q30 -6 54 10 q-20 4 -54 2 z M100 96 q20 6 34 28 q-18 -6 -34 -28 z" fill="#a39380"/>
+        <path d="M30 172 q0 -70 46 -70 q46 0 46 70 z" fill="#2e2433"/>
+        <path d="M46 172 q2 -50 30 -52 q28 2 30 52 z" fill="#1d1622"/>
+        <path d="M30 172 q0 -70 46 -70 q46 0 46 70" fill="none" stroke="#6e5f50" stroke-width="5"/>
+    </g>
+    <path d="M0 150 q150 -14 300 -4 q150 10 300 -2 v156 h-600 z" fill="#a8977c"/>
+    <path d="M0 200 q160 -16 320 -2 q140 12 280 -4 v106 h-600 z" fill="#978669"/>
+    <path d="M0 255 q150 -10 300 0 q150 8 300 -4 v49 h-600 z" fill="#8a7a5e"/>
+    <g fill="#7c6e58">
+        <ellipse cx="200" cy="170" rx="18" ry="7"/><ellipse cx="470" cy="178" rx="24" ry="8"/>
+        <ellipse cx="330" cy="232" rx="20" ry="7"/><ellipse cx="60" cy="240" rx="26" ry="9"/>
+        <ellipse cx="560" cy="250" rx="22" ry="8"/><ellipse cx="250" cy="288" rx="28" ry="8"/>
+    </g>
+    <g fill="#b8a98e">
+        <ellipse cx="196" cy="167" rx="9" ry="3"/><ellipse cx="465" cy="174" rx="12" ry="3"/>
+        <ellipse cx="54" cy="236" rx="12" ry="3.5"/><ellipse cx="554" cy="246" rx="10" ry="3"/>
+    </g>
+    <g fill="none" stroke="#6f9a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M110 186 l3 -9 l2 9 l3 -7 l2 7"/><path d="M280 168 l3 -8 l2 8 l3 -6 l2 6"/>
+        <path d="M400 210 l3 -9 l2 9 l3 -7 l2 7"/><path d="M520 196 l3 -8 l2 8 l3 -6 l2 6"/>
+        <path d="M160 250 l3 -10 l2 10 l3 -8 l2 8"/><path d="M440 270 l3 -10 l2 10 l3 -8 l2 8"/>
+        <path d="M20 284 l3 -9 l2 9 l3 -7 l2 7"/><path d="M590 290 l2 -9 l2 9"/>
+    </g>
+</svg>

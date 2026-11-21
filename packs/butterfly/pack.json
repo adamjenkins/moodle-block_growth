@@ -1,0 +1,95 @@
+{
+    "name": "Butterfly meadow",
+    "stages": [
+        {
+            "key": "butterflyegg",
+            "name": "Butterfly egg"
+        },
+        {
+            "key": "caterpillar",
+            "name": "Caterpillar"
+        },
+        {
+            "key": "fatcaterpillar",
+            "name": "Fat caterpillar"
+        },
+        {
+            "key": "chrysalis",
+            "name": "Chrysalis"
+        },
+        {
+            "key": "butterfly",
+            "name": "Butterfly"
+        }
+    ],
+    "thresholds": {
+        "fatcaterpillar": 34,
+        "chrysalis": 67
+    },
+    "haslapsed": true,
+    "scene": {
+        "name": "Butterfly meadow",
+        "slots": [
+            {
+                "x": 0.1,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.3,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.5,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.7,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.9,
+                "y": 0.55,
+                "scale": 0.5
+            },
+            {
+                "x": 0.2,
+                "y": 0.72,
+                "scale": 0.72
+            },
+            {
+                "x": 0.4,
+                "y": 0.72,
+                "scale": 0.72
+            },
+            {
+                "x": 0.6,
+                "y": 0.72,
+                "scale": 0.72
+            },
+            {
+                "x": 0.8,
+                "y": 0.72,
+                "scale": 0.72
+            },
+            {
+                "x": 0.15,
+                "y": 0.92,
+                "scale": 1.0
+            },
+            {
+                "x": 0.5,
+                "y": 0.92,
+                "scale": 1.0
+            },
+            {
+                "x": 0.85,
+                "y": 0.92,
+                "scale": 1.0
+            }
+        ]
+    }
+}

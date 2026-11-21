@@ -1,0 +1,255 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/snowman/plant
+
+    The "Snowman" pack: one student as a snowman, from a single snowball to
+    a snow family. A lapsed student's snowman starts to drip, and after twice
+    as long melts into a puddle (drawn smaller before the hat-and-scarf
+    stage), until they complete something again. Decorative (aria-hidden)
+    SVG, viewBox 0 0 120 140, the figure's bottom centre at (60, 126).
+
+    Context variables required for this template:
+    * plantid - unique id prefix for SVG ids
+    * stage - stage number, 0 (snowball) to 4 (snow family)
+    * stagekey - stage key
+    * lapsed - whether the student has lapsed (the snowman drips)
+    * lapsedmore - whether the student has lapsed for twice as long (melted into a puddle)
+    * issnowball, issnowstack, issnowfigure, issnowmanhat, issnowfamily - the current stage
+    * atleastsnowball ... atleastsnowfamily - stage reached or passed
+    * flower1 ... flower8 - completed-section snowflakes to draw
+
+    Example context (json):
+    {
+        "plantid": "block-growth-art2",
+        "stage": 2,
+        "stagekey": "snowfigure",
+        "lapsed": false,
+        "lapsedmore": false,
+        "issnowball": false, "issnowstack": false, "issnowfigure": true,
+        "issnowmanhat": false, "issnowfamily": false,
+        "atleastsnowball": true, "atleastsnowstack": true, "atleastsnowfigure": true,
+        "atleastsnowmanhat": false, "atleastsnowfamily": false,
+        "flower1": true, "flower2": false, "flower3": false, "flower4": false,
+        "flower5": false, "flower6": false, "flower7": false, "flower8": false
+    }
+}}
+<svg class="block-growth-svg{{#lapsed}} block-growth-lapsed{{/lapsed}}{{#lapsedmore}} block-growth-lapsedmore{{/lapsedmore}}" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <g id="{{plantid}}-flake">
+            <path d="M0 -3.4 V3.4 M-2.9 -1.7 L2.9 1.7 M-2.9 1.7 L2.9 -1.7" stroke="#6f9bc4" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M-1 -2.6 L0 -1.8 L1 -2.6 M-1 2.6 L0 1.8 L1 2.6" fill="none" stroke="#6f9bc4" stroke-width="0.6" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="0.7" fill="#6f9bc4"/>
+        </g>
+    </defs>
+    <ellipse cx="60" cy="126" rx="46" ry="9" fill="#eef4fa" stroke="#d3dfea" stroke-width="0.8"/>
+    <ellipse cx="60" cy="125" rx="24" ry="4.5" fill="#d8e4ef"/>
+
+    {{#issnowball}}
+    <g class="block-growth-grow">
+        <circle cx="60" cy="114" r="11" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="58" cy="112" r="8.5" fill="#ffffff"/>
+        <path d="M44 125 q6 -3 10 -2" fill="none" stroke="#c7d6e4" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    {{/issnowball}}
+
+    {{^lapsed}}
+    {{#issnowstack}}
+    <g class="block-growth-grow">
+        <circle cx="60" cy="112" r="14" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="57.5" cy="109.5" r="11" fill="#ffffff"/>
+        <circle cx="60" cy="89" r="10" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="58" cy="87" r="7.5" fill="#ffffff"/>
+    </g>
+    {{/issnowstack}}
+    {{#atleastsnowfigure}}{{^issnowfamily}}
+    <g class="block-growth-grow">
+        <path d="M48 77 L30 64 M35 67.5 l-2.5 -6 M35 67.5 l-6 0.5 M72 77 L90 64 M85 67.5 l2.5 -6 M85 67.5 l6 0.5" fill="none" stroke="#6b4a2e" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="60" cy="108" r="18" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="57" cy="105" r="14.5" fill="#ffffff"/>
+        <circle cx="60" cy="79" r="13" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="57.5" cy="76.5" r="10" fill="#ffffff"/>
+        <circle cx="60" cy="57" r="10" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="58" cy="55" r="7.5" fill="#ffffff"/>
+        <g fill="#2b2b2b">
+            <circle cx="56.5" cy="54" r="1.4"/><circle cx="63.5" cy="54" r="1.4"/>
+            <circle cx="56.5" cy="61.5" r="0.8"/><circle cx="60" cy="63" r="0.8"/><circle cx="63.5" cy="61.5" r="0.8"/>
+            <circle cx="60" cy="74" r="1.4"/><circle cx="60" cy="80" r="1.4"/><circle cx="60" cy="86" r="1.4"/>
+            <circle cx="60" cy="100" r="1.6"/><circle cx="60" cy="108" r="1.6"/>
+        </g>
+        <path d="M60 57.5 L73 59.5 L60 60.5 z" fill="#f08a24"/>
+        {{#issnowmanhat}}
+        <path d="M50 64 q10 5 20 0 v5 q-10 5 -20 0 z" fill="#d9453a"/>
+        <path d="M54 66 v5 M60 67 v5 M66 66 v5" stroke="#ffffff" stroke-width="1.5"/>
+        <path d="M64 68 h6 l2 16 l-6 1 z" fill="#d9453a"/>
+        <path d="M64.7 73.5 l6 -0.6 M65.4 79 l6 -0.6" stroke="#ffffff" stroke-width="1.5"/>
+        <path d="M67 85 v2.5 M69 84.7 v2.5 M71 84.4 v2.5" stroke="#d9453a" stroke-width="0.8" stroke-linecap="round"/>
+        <rect x="51" y="28" width="18" height="20" fill="#2b2b30"/>
+        <rect x="51" y="42" width="18" height="3" fill="#d9453a"/>
+        <rect x="46" y="47" width="28" height="3" rx="1" fill="#2b2b30"/>
+        {{/issnowmanhat}}
+    </g>
+    {{/issnowfamily}}{{/atleastsnowfigure}}
+    {{/lapsed}}
+
+    {{#issnowfamily}}
+    <g class="block-growth-grow">
+        <path d="M43 70 L27 56 M32 60.5 l-2 -6 M32 60.5 l-6 1 M69 70 L85 58 M80 62 l1 -6 M80 62 l6 0.5" fill="none" stroke="#6b4a2e" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="56" cy="105" r="21" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="52.5" cy="101.5" r="17" fill="#ffffff"/>
+        <circle cx="56" cy="72" r="15" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="53" cy="69" r="11.5" fill="#ffffff"/>
+        <circle cx="56" cy="47" r="11.5" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="53.5" cy="44.5" r="8.5" fill="#ffffff"/>
+        <g fill="#2b2b2b">
+            <circle cx="52" cy="44" r="1.6"/><circle cx="60" cy="44" r="1.6"/>
+            <circle cx="52.5" cy="52" r="0.9"/><circle cx="56" cy="53.5" r="0.9"/><circle cx="59.5" cy="52" r="0.9"/>
+            <circle cx="56" cy="67" r="1.6"/><circle cx="56" cy="74" r="1.6"/><circle cx="56" cy="81" r="1.6"/>
+            <circle cx="56" cy="98" r="1.8"/><circle cx="56" cy="108" r="1.8"/>
+        </g>
+        <path d="M56 47.5 L71 50 L56 51 z" fill="#f08a24"/>
+        <path d="M45 57 q11 6 22 0 v5 q-11 6 -22 0 z" fill="#d9453a"/>
+        <path d="M50 59.5 v5 M56 60.5 v5 M62 59.5 v5" stroke="#ffffff" stroke-width="1.5"/>
+        <path d="M61 61 h6 l3 17 l-6 1 z" fill="#d9453a"/>
+        <path d="M61.9 67 l6 -0.6 M62.9 73 l6 -0.6" stroke="#ffffff" stroke-width="1.5"/>
+        <rect x="47" y="14" width="18" height="22" fill="#2b2b30"/>
+        <rect x="47" y="30" width="18" height="3.5" fill="#d9453a"/>
+        <rect x="42" y="35.5" width="28" height="3.5" rx="1" fill="#2b2b30"/>
+    </g>
+    <g class="block-growth-grow">
+        <path d="M84 113 L77 106 M100 113 L107 106" fill="none" stroke="#6b4a2e" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="92" cy="117" r="9" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="90.5" cy="115.5" r="7" fill="#ffffff"/>
+        <circle cx="92" cy="101" r="6.5" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="91" cy="100" r="4.8" fill="#ffffff"/>
+        <g fill="#2b2b2b">
+            <circle cx="90" cy="100.5" r="0.9"/><circle cx="94" cy="100.5" r="0.9"/>
+            <circle cx="92" cy="114" r="1"/><circle cx="92" cy="119" r="1"/>
+        </g>
+        <path d="M92 102.3 L98 103.3 L92 104 z" fill="#f08a24"/>
+        <path d="M85.5 98.5 a6.5 6.5 0 0 1 13 0 z" fill="#3a7bd5"/>
+        <circle cx="92" cy="92.3" r="1.8" fill="#ffffff" stroke="#b3c4d4" stroke-width="0.6"/>
+    </g>
+    <g class="block-growth-grow">
+        <path d="M37 117 l5 -6" fill="none" stroke="#6b4a2e" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="28" cy="119" rx="10" ry="6.5" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <ellipse cx="27" cy="117.5" rx="7.5" ry="4.5" fill="#ffffff"/>
+        <circle cx="18" cy="110" r="5.5" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <circle cx="17.5" cy="109" r="4" fill="#ffffff"/>
+        <ellipse cx="14" cy="112" rx="3" ry="2.3" fill="#ffffff" stroke="#b3c4d4" stroke-width="0.6"/>
+        <ellipse cx="21" cy="105.5" rx="2" ry="3.2" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.6" transform="rotate(20 21 105.5)"/>
+        <circle cx="11.6" cy="111.4" r="1.1" fill="#2b2b2b"/>
+        <circle cx="16.5" cy="108.5" r="0.9" fill="#2b2b2b"/>
+    </g>
+    {{/issnowfamily}}
+
+    {{#lapsed}}{{#atleastsnowstack}}{{^issnowfamily}}
+    {{^lapsedmore}}
+    <g class="block-growth-drip">
+        <g>
+            <ellipse cx="60" cy="123" rx="38" ry="6" fill="#a9cfee" stroke="#6f9fc8" stroke-width="0.8"/>
+            <ellipse cx="53" cy="122" rx="20" ry="2.4" fill="#cde4f6"/>
+        </g>
+        {{#issnowstack}}
+        <ellipse cx="60" cy="115" rx="19" ry="9.5" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <ellipse cx="57" cy="113.5" rx="15" ry="7" fill="#ffffff"/>
+        <ellipse cx="62" cy="100" rx="12.5" ry="7" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8" transform="rotate(8 62 100)"/>
+        <ellipse cx="60" cy="99" rx="9.5" ry="5" fill="#ffffff" transform="rotate(8 62 100)"/>
+        <g fill="#7fb2de" stroke="#4f86b8" stroke-width="0.7">
+            <path d="M43 109 q-3.4 6 0 8 q3.4 -2 0 -8 z"/>
+            <path d="M77 110 q-3.4 6 0 8 q3.4 -2 0 -8 z"/>
+            <path d="M52 103 q-3 5.2 0 7 q3 -1.8 0 -7 z"/>
+            <path d="M71 103 q-3 5.2 0 7 q3 -1.8 0 -7 z"/>
+        </g>
+        {{/issnowstack}}
+        {{#atleastsnowfigure}}
+        <path d="M45 98 L36 114 M39 108.5 l-5 -1 M75 98 L84 114 M81 108.5 l5 -1" fill="none" stroke="#6b4a2e" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="60" cy="114" rx="24" ry="11" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <ellipse cx="56.5" cy="112" rx="19" ry="8" fill="#ffffff"/>
+        <ellipse cx="60" cy="96" rx="16" ry="9" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+        <ellipse cx="57.5" cy="94.5" rx="12" ry="6.5" fill="#ffffff"/>
+        <ellipse cx="64" cy="82" rx="11" ry="8" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8" transform="rotate(18 64 82)"/>
+        <ellipse cx="62" cy="80.8" rx="8" ry="5.6" fill="#ffffff" transform="rotate(18 64 82)"/>
+        <g fill="#2b2b2b">
+            <circle cx="61" cy="80" r="1.4"/><circle cx="67.5" cy="82.2" r="1.4"/>
+            <circle cx="60" cy="93" r="1.3"/><circle cx="60" cy="99" r="1.3"/>
+            <circle cx="60" cy="110" r="1.5"/><circle cx="60" cy="117" r="1.5"/>
+        </g>
+        <path d="M63.5 84 L70 95 L62 86 z" fill="#f08a24"/>
+        <g fill="#7fb2de" stroke="#4f86b8" stroke-width="0.7">
+            <path d="M39 111 q-3.6 6.4 0 8.6 q3.6 -2.2 0 -8.6 z"/>
+            <path d="M81 112 q-3.6 6.4 0 8.6 q3.6 -2.2 0 -8.6 z"/>
+            <path d="M46 99 q-3.2 5.6 0 7.6 q3.2 -2 0 -7.6 z"/>
+            <path d="M74 100 q-3.2 5.6 0 7.6 q3.2 -2 0 -7.6 z"/>
+            <path d="M53 88 q-2.8 5 0 6.6 q2.8 -1.6 0 -6.6 z"/>
+            <path d="M70 89 q-2.8 5 0 6.6 q2.8 -1.6 0 -6.6 z"/>
+        </g>
+        {{#issnowmanhat}}
+        <path d="M48 88 q12 5 24 0 v4 q-12 5 -24 0 z" fill="#d9453a"/>
+        <path d="M68 91 h6 l2 13 l-6 1 z" fill="#d9453a"/>
+        <path d="M53 90 v4 M60 91 v4 M68.8 96 l6 -0.6 M69.5 100.5 l6 -0.6" stroke="#ffffff" stroke-width="1.5"/>
+        <g transform="rotate(-25 66 74)">
+            <rect x="58" y="58" width="16" height="16" fill="#2b2b30"/>
+            <rect x="58" y="70" width="16" height="3" fill="#d9453a"/>
+            <rect x="54" y="73" width="24" height="3" rx="1" fill="#2b2b30"/>
+        </g>
+        {{/issnowmanhat}}
+        {{/atleastsnowfigure}}
+    </g>
+    {{/lapsedmore}}
+    {{#lapsedmore}}
+    <g class="block-growth-melted">
+        {{#issnowstack}}
+        <g>
+            <ellipse cx="60" cy="123" rx="22" ry="4.5" fill="#cfe2f1" stroke="#9db8cf" stroke-width="0.6"/>
+            <path d="M48 124 q4 -9 12 -9 q8 0 12 9 q-12 2 -24 0 z" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+            <path d="M52 121 q3 -4 7 -4" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        {{/issnowstack}}
+        {{#atleastsnowfigure}}
+        <g{{^issnowmanhat}} transform="translate(60 126) scale(0.85) translate(-60 -126)"{{/issnowmanhat}}>
+            <ellipse cx="60" cy="121" rx="44" ry="8" fill="#cfe2f1" stroke="#9db8cf" stroke-width="0.8"/>
+            <ellipse cx="60" cy="121" rx="36" ry="5.5" fill="#dcebf6"/>
+            <path d="M44 121 q6 -10 16 -10 q11 0 16 10 q-16 3 -32 0 z" fill="#e3ecf5" stroke="#b3c4d4" stroke-width="0.8"/>
+            <path d="M49 118 q4 -4 9 -4.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 122 L39 117 M26 120.5 l-3 -3.5 M83 124 L101 119 M95 120.7 l2 -3.5" fill="none" stroke="#6b4a2e" stroke-width="2" stroke-linecap="round"/>
+            <path d="M70 118 L87 120.5 L70 122 z" fill="#f08a24"/>
+            <circle cx="50" cy="124" r="1.8" fill="#2b2b2b"/>
+            <circle cx="79" cy="125" r="1.6" fill="#2b2b2b"/>
+            {{#issnowmanhat}}
+            <rect x="27" y="112" width="13" height="10" fill="#2b2b30"/>
+            <rect x="37" y="112" width="2.5" height="10" fill="#d9453a"/>
+            <rect x="39.5" y="109" width="2.5" height="16" rx="1" fill="#2b2b30"/>
+            <path d="M60 125.5 q4 -2.5 8 0 q4 2.5 8 0" fill="none" stroke="#d9453a" stroke-width="2.6" stroke-linecap="round"/>
+            {{/issnowmanhat}}
+        </g>
+        {{/atleastsnowfigure}}
+    </g>
+    {{/lapsedmore}}
+    {{/issnowfamily}}{{/atleastsnowstack}}{{/lapsed}}
+
+    <g class="block-growth-flowers">
+        {{#flower1}}<use href="#{{plantid}}-flake" x="24" y="121"/>{{/flower1}}
+        {{#flower2}}<use href="#{{plantid}}-flake" x="96" y="121"/>{{/flower2}}
+        {{#flower3}}<use href="#{{plantid}}-flake" x="31" y="127"/>{{/flower3}}
+        {{#flower4}}<use href="#{{plantid}}-flake" x="89" y="127"/>{{/flower4}}
+        {{#flower5}}<use href="#{{plantid}}-flake" x="17" y="126"/>{{/flower5}}
+        {{#flower6}}<use href="#{{plantid}}-flake" x="103" y="126"/>{{/flower6}}
+        {{#flower7}}<use href="#{{plantid}}-flake" x="40" y="130"/>{{/flower7}}
+        {{#flower8}}<use href="#{{plantid}}-flake" x="80" y="130"/>{{/flower8}}
+    </g>
+</svg>

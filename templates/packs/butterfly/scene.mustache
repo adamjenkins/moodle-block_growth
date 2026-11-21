@@ -1,0 +1,58 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/butterfly/scene
+
+    The "Butterfly meadow" pack's shared scene: a sunny meadow with a tree and flowers.
+    A decorative (aria-hidden) SVG background that uses no ids; other plugins
+    place students on it at the pack's scene slots.
+
+    Context variables required for this template:
+    * width - width in px
+    * height - height in px
+
+    Example context (json):
+    {
+        "width": 600,
+        "height": 300
+    }
+}}
+<svg class="block-growth-scene block-growth-scene-butterfly" viewBox="0 0 600 300" width="{{width}}" height="{{height}}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="600" height="300" fill="#dff1fb"/>
+    <circle cx="520" cy="48" r="26" fill="#ffe28a"/>
+    <path d="M0 130 q120 -50 260 -20 q160 -40 340 0 v190 h-600 z" fill="#a9d68a"/>
+    <path d="M0 150 q160 -30 300 -6 q150 -16 300 0 v156 h-600 z" fill="#93c96f"/>
+    <g>
+        <rect x="56" y="70" width="14" height="80" fill="#7a4f2a"/>
+        <circle cx="44" cy="70" r="26" fill="#5aad35"/><circle cx="82" cy="66" r="28" fill="#4f9a34"/><circle cx="62" cy="44" r="28" fill="#6cbf3f"/>
+    </g>
+    <g stroke="#5f9e3a" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M140 160 q2 -12 -2 -22 M146 160 q4 -10 8 -16 M420 156 q-2 -12 2 -20 M430 158 q4 -10 10 -14 M560 162 q2 -10 -2 -18"/>
+    </g>
+    <g>
+        <circle cx="138" cy="136" r="5" fill="#f4a6c6"/><circle cx="154" cy="142" r="4" fill="#c49be8"/>
+        <circle cx="422" cy="134" r="5" fill="#f7d046"/><circle cx="440" cy="142" r="4" fill="#f4a6c6"/>
+        <circle cx="558" cy="142" r="4" fill="#c49be8"/>
+    </g>
+    <g fill="#f08a24" stroke="#2a1a10" stroke-width="1">
+        <path d="M250 60 q-12 -14 -16 -2 q0 6 16 2 z M250 60 q12 -14 16 -2 q0 6 -16 2 z"/>
+        <path d="M360 90 q-8 -10 -12 -1 q0 4 12 1 z M360 90 q8 -10 12 -1 q0 4 -12 1 z"/>
+    </g>
+    <g fill="#7cbf55" opacity="0.6">
+        <ellipse cx="120" cy="250" rx="40" ry="6"/><ellipse cx="320" cy="280" rx="60" ry="6"/><ellipse cx="500" cy="240" rx="40" ry="5"/>
+    </g>
+</svg>

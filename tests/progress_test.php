@@ -209,7 +209,21 @@ final class progress_test extends \advanced_testcase {
 
     public function test_packs_discovered(): void {
         $packs = pack::all();
-        $this->assertSame(['barnyard', 'tree'], array_keys($packs));
+        $this->assertSame(['barnyard', 'butterfly', 'city', 'dragon', 'reef', 'snowman', 'space', 'tree'], array_keys($packs));
+        // Stage keys are unique across packs, and every pack has all its own strings.
+        $keys = array_merge(...array_map(fn(pack $p) => $p->keys(), array_values($packs)));
+        $this->assertSame(count($keys), count(array_unique($keys)));
+        $sm = get_string_manager();
+        foreach ($packs as $id => $p) {
+            $this->assertTrue($p->haslapsed, $id);
+            $names = ['pack_', 'celebration_', 'lapsedtext_', 'lapsedtextother_', 'lapsedmoretext_', 'lapsedmoretextother_'];
+            foreach ($names as $prefix) {
+                $this->assertTrue($sm->string_exists($prefix . $id, 'block_growth'), $prefix . $id);
+            }
+            foreach ($p->keys() as $key) {
+                $this->assertTrue($sm->string_exists('stage_' . $key, 'block_growth'), 'stage_' . $key);
+            }
+        }
         $this->assertSame(['egg', 'hatching', 'chick', 'youngchicken', 'chicken'], $packs['barnyard']->keys());
         $this->assertSame(['chick' => 34, 'youngchicken' => 67], $packs['barnyard']->thresholds);
         $this->assertSame('tree', stages::settings((object)['pack' => 'nosuchpack'])['pack']);

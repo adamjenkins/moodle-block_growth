@@ -1,0 +1,275 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/dragon/plant
+
+    The "Dragon's nest" pack: one student as a dragon, from a speckled egg in a
+    nest of twigs to a grown dragon. A lapsed student's dragon grows sleepy and
+    droops, and after twice as long curls up fast asleep (drawn smaller before
+    the young-dragon stage), until they complete something again. Decorative
+    (aria-hidden) SVG, viewBox 0 0 120 140, the figure's bottom centre at (60, 126).
+
+    Context variables required for this template:
+    * plantid - unique id prefix for SVG ids
+    * stage - stage number, 0 (dragon egg) to 4 (grown dragon)
+    * stagekey - stage key
+    * lapsed - whether the student has lapsed (draws a sleepy dragon)
+    * lapsedmore - whether the student has lapsed for twice as long (draws a dragon curled up asleep)
+    * isdragonegg, iscrackingegg, ishatchling, isyoungdragon, isdragon - the current stage
+    * atleastdragonegg ... atleastdragon - stage reached or passed
+    * flower1 ... flower8 - completed-section gems to draw
+
+    Example context (json):
+    {
+        "plantid": "block-growth-art2",
+        "stage": 2,
+        "stagekey": "hatchling",
+        "lapsed": false,
+        "lapsedmore": false,
+        "isdragonegg": false, "iscrackingegg": false, "ishatchling": true,
+        "isyoungdragon": false, "isdragon": false,
+        "atleastdragonegg": true, "atleastcrackingegg": true, "atleasthatchling": true,
+        "atleastyoungdragon": false, "atleastdragon": false,
+        "flower1": true, "flower2": false, "flower3": false, "flower4": false,
+        "flower5": false, "flower6": false, "flower7": false, "flower8": false
+    }
+}}
+<svg class="block-growth-svg{{#lapsed}} block-growth-lapsed{{/lapsed}}{{#lapsedmore}} block-growth-lapsedmore{{/lapsedmore}}" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <g id="{{plantid}}-gem">
+            <circle cx="0" cy="0" r="5" fill="#fff3a6" opacity="0.45"/>
+            <path d="M0 -4.2 l3 4.2 l-3 4.2 l-3 -4.2 z" fill="#5fd8f2" stroke="#2b8fb0" stroke-width="0.5"/>
+            <path d="M0 -4.2 l-3 4.2 h3 z" fill="#b8f1ff"/>
+        </g>
+        <g id="{{plantid}}-gemb">
+            <circle cx="0" cy="0" r="5" fill="#fff3a6" opacity="0.45"/>
+            <path d="M0 -4.2 l3 4.2 l-3 4.2 l-3 -4.2 z" fill="#f27fc4" stroke="#b0407e" stroke-width="0.5"/>
+            <path d="M0 -4.2 l-3 4.2 h3 z" fill="#ffc8ea"/>
+        </g>
+    </defs>
+    <ellipse cx="60" cy="126" rx="48" ry="10" fill="#a2957f"/>
+    <ellipse cx="60" cy="126" rx="30" ry="5" fill="#8a7d68"/>
+    <ellipse cx="22" cy="128" rx="5" ry="2.4" fill="#7d7262"/>
+    <ellipse cx="99" cy="127" rx="4" ry="2" fill="#7d7262"/>
+    <path d="M14 125 l2 -5 l1 5 l2 -4 l1 4 M104 124 l1 -5 l2 5 l2 -4" fill="none" stroke="#6f9a3e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g class="block-growth-nest">
+        <path d="M32 120 q28 12 56 0 q-2 8 -28 8 q-26 0 -28 -8 z" fill="#8a5a2b"/>
+        <path d="M30 119 l14 4 M40 125 l12 -3 M62 126 l14 -4 M74 122 l16 -2 M46 121 l10 3" stroke="#6b4320" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    {{#isdragonegg}}
+    <g class="block-growth-grow">
+        <ellipse cx="60" cy="102" rx="12" ry="16" fill="#bfe9d9" stroke="#4a9c86" stroke-width="1"/>
+        <circle cx="55" cy="96" r="1.8" fill="#2f8f7a"/>
+        <circle cx="64" cy="92" r="1.4" fill="#e98a3a"/>
+        <circle cx="66" cy="103" r="2" fill="#2f8f7a"/>
+        <circle cx="56" cy="108" r="1.5" fill="#e98a3a"/>
+        <circle cx="60" cy="99" r="1.1" fill="#7a5fb0"/>
+        <ellipse cx="55" cy="93" rx="2.5" ry="4" fill="#ffffff" opacity="0.6"/>
+        <path d="M38 112 q22 12 44 0 l1 6 q-23 12 -46 0 z" fill="#9c6b36"/>
+        <path d="M37 114 l12 4 M50 120 l12 -1 M64 119 l14 -4 M44 117 l-6 -4 M76 115 l7 -3" stroke="#6b4320" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    {{/isdragonegg}}
+
+    {{^lapsed}}
+    {{#iscrackingegg}}
+    <g class="block-growth-grow">
+        <ellipse cx="60" cy="102" rx="12" ry="16" fill="#bfe9d9" stroke="#4a9c86" stroke-width="1"/>
+        <circle cx="55" cy="104" r="1.8" fill="#2f8f7a"/>
+        <circle cx="66" cy="106" r="2" fill="#2f8f7a"/>
+        <circle cx="57" cy="111" r="1.5" fill="#e98a3a"/>
+        <path d="M48 100 l4 -3 l3 4 l4 -4 l3 4 l4 -4 l4 3 l2 -1" fill="none" stroke="#2c5e52" stroke-width="1.2" stroke-linejoin="round"/>
+        <ellipse cx="61" cy="92" rx="8" ry="5" fill="#3b2a3a"/>
+        <circle cx="57" cy="91" r="2.3" fill="#ffffff"/>
+        <circle cx="57.6" cy="91.4" r="1.2" fill="#1e1e2a"/>
+        <ellipse cx="64.5" cy="92" rx="5" ry="3.4" fill="#3fb39b"/>
+        <circle cx="66" cy="91.2" r="0.6" fill="#1e4a40"/>
+        <circle cx="68" cy="91.6" r="0.6" fill="#1e4a40"/>
+        <path d="M38 112 q22 12 44 0 l1 6 q-23 12 -46 0 z" fill="#9c6b36"/>
+        <path d="M37 114 l12 4 M50 120 l12 -1 M64 119 l14 -4 M44 117 l-6 -4 M76 115 l7 -3" stroke="#6b4320" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    {{/iscrackingegg}}
+    {{#ishatchling}}
+    <g transform="translate(60 126) scale(0.8) translate(-60 -126)">
+    <g class="block-growth-grow">
+        <path d="M30 124 q0 -12 8 -13 l2 4 l3 -4 l3 4 l2 -3 q1 12 -2 12 z" fill="#bfe9d9" stroke="#4a9c86" stroke-width="1"/>
+        <path d="M74 116 q14 2 14 -8 q0 -4 -3 -4" fill="none" stroke="#3fb39b" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="52" cy="123" rx="5" ry="3" fill="#2a8f7c"/>
+        <ellipse cx="68" cy="123" rx="5" ry="3" fill="#2a8f7c"/>
+        <path d="M46 100 q-12 -8 -12 4 q6 -2 8 4 z" fill="#2a8f7c"/>
+        <path d="M74 100 q12 -8 12 4 q-6 -2 -8 4 z" fill="#2a8f7c"/>
+        <ellipse cx="60" cy="108" rx="16" ry="16" fill="#3fb39b"/>
+        <ellipse cx="60" cy="112" rx="10" ry="11" fill="#f6a04d"/>
+        <circle cx="60" cy="82" r="15" fill="#3fb39b"/>
+        <ellipse cx="60" cy="90" rx="9" ry="6" fill="#6fcfb8"/>
+        <circle cx="57" cy="89" r="0.9" fill="#1e4a40"/>
+        <circle cx="63" cy="89" r="0.9" fill="#1e4a40"/>
+        <circle cx="53" cy="79" r="5" fill="#ffffff"/>
+        <circle cx="67" cy="79" r="5" fill="#ffffff"/>
+        <circle cx="54" cy="80" r="2.9" fill="#1e1e2a"/>
+        <circle cx="66" cy="80" r="2.9" fill="#1e1e2a"/>
+        <circle cx="55" cy="78.6" r="1" fill="#ffffff"/>
+        <circle cx="67" cy="78.6" r="1" fill="#ffffff"/>
+        <path d="M56 93 q4 2.5 8 0" fill="none" stroke="#1e4a40" stroke-width="1" stroke-linecap="round"/>
+    </g>
+    </g>
+    {{/ishatchling}}
+    {{#isyoungdragon}}
+    <g transform="translate(60 126) scale(0.9) translate(-60 -126)">
+    <g class="block-growth-grow">
+        <path d="M74 116 q22 4 22 -10 q0 -6 -5 -6" fill="none" stroke="#3fb39b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M88 100 l4 -5 l2 6 z" fill="#f6a04d"/>
+        <path d="M46 92 l-24 -20 q2 14 6 18 q-6 0 -8 6 q10 0 14 4 z" fill="#2a8f7c"/>
+        <path d="M74 92 l24 -20 q-2 14 -6 18 q6 0 8 6 q-10 0 -14 4 z" fill="#2a8f7c"/>
+        <path d="M44 92 l-16 -14 M44 96 l-20 0 M86 78 l-14 14 M96 96 l-20 0" stroke="#1f6e5f" stroke-width="1" stroke-linecap="round"/>
+        <ellipse cx="51" cy="122" rx="6" ry="3.5" fill="#2a8f7c"/>
+        <ellipse cx="69" cy="122" rx="6" ry="3.5" fill="#2a8f7c"/>
+        <ellipse cx="60" cy="104" rx="17" ry="19" fill="#3fb39b"/>
+        <ellipse cx="60" cy="108" rx="10" ry="14" fill="#f6a04d"/>
+        <path d="M53 102 h14 M52 108 h16 M53 114 h14" stroke="#e0832e" stroke-width="1" stroke-linecap="round"/>
+        <path d="M51 60 l-3 -9 l7 5 z" fill="#f3d27a"/>
+        <path d="M69 60 l3 -9 l-7 5 z" fill="#f3d27a"/>
+        <circle cx="60" cy="70" r="13" fill="#3fb39b"/>
+        <ellipse cx="60" cy="77" rx="8" ry="5.5" fill="#6fcfb8"/>
+        <circle cx="57" cy="76" r="0.9" fill="#1e4a40"/>
+        <circle cx="63" cy="76" r="0.9" fill="#1e4a40"/>
+        <circle cx="54" cy="67" r="3.8" fill="#ffffff"/>
+        <circle cx="66" cy="67" r="3.8" fill="#ffffff"/>
+        <circle cx="54.6" cy="67.6" r="2.2" fill="#1e1e2a"/>
+        <circle cx="65.4" cy="67.6" r="2.2" fill="#1e1e2a"/>
+        <circle cx="55.3" cy="66.6" r="0.8" fill="#ffffff"/>
+        <circle cx="66.1" cy="66.6" r="0.8" fill="#ffffff"/>
+        <path d="M56 80 q4 2.5 8 0" fill="none" stroke="#1e4a40" stroke-width="1" stroke-linecap="round"/>
+    </g>
+    </g>
+    {{/isyoungdragon}}
+    {{/lapsed}}
+
+    {{#isdragon}}
+    <g class="block-growth-grow">
+        <path d="M44 84 L12 40 q4 22 10 30 q-10 -2 -12 8 q12 0 18 6 q-6 4 -4 10 q10 -4 16 0 z" fill="#2a8f7c"/>
+        <path d="M76 84 L108 40 q-4 22 -10 30 q10 -2 12 8 q-12 0 -18 6 q6 4 4 10 q-10 -4 -16 0 z" fill="#2a8f7c"/>
+        <path d="M44 84 L22 70 M44 86 L12 78 M44 90 L26 94 M76 84 L98 70 M76 86 L108 78 M76 90 L94 94" stroke="#1f6e5f" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M74 118 q28 6 30 -10 q2 -12 -10 -10 q-8 2 -4 8" fill="none" stroke="#3fb39b" stroke-width="7" stroke-linecap="round"/>
+        <path d="M86 117 l3 -6 l3 5 z M98 110 l5 -4 l1 6 z" fill="#f6a04d"/>
+        <ellipse cx="49" cy="122" rx="8" ry="4.5" fill="#2a8f7c"/>
+        <ellipse cx="71" cy="122" rx="8" ry="4.5" fill="#2a8f7c"/>
+        <ellipse cx="60" cy="100" rx="22" ry="24" fill="#3fb39b"/>
+        <ellipse cx="60" cy="106" rx="13" ry="17" fill="#f6a04d"/>
+        <path d="M51 96 h18 M49 103 h22 M49 110 h22 M51 117 h18" stroke="#e0832e" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M60 84 q-2 -12 0 -22" fill="none" stroke="#3fb39b" stroke-width="16" stroke-linecap="round"/>
+        <path d="M49 38 l-5 -12 l10 8 z" fill="#f3d27a"/>
+        <path d="M71 38 l5 -12 l-10 8 z" fill="#f3d27a"/>
+        <circle cx="60" cy="50" r="15" fill="#3fb39b"/>
+        <path d="M55 36 l5 -5 l5 5 z" fill="#f6a04d"/>
+        <ellipse cx="60" cy="58" rx="10" ry="6.5" fill="#6fcfb8"/>
+        <circle cx="56" cy="57" r="1.1" fill="#1e4a40"/>
+        <circle cx="64" cy="57" r="1.1" fill="#1e4a40"/>
+        <circle cx="54" cy="46" r="3.6" fill="#ffffff"/>
+        <circle cx="66" cy="46" r="3.6" fill="#ffffff"/>
+        <circle cx="54.6" cy="46.6" r="2" fill="#1e1e2a"/>
+        <circle cx="65.4" cy="46.6" r="2" fill="#1e1e2a"/>
+        <circle cx="55.2" cy="45.6" r="0.7" fill="#ffffff"/>
+        <circle cx="66" cy="45.6" r="0.7" fill="#ffffff"/>
+        <path d="M54 61 q6 3.5 12 0" fill="none" stroke="#1e4a40" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="72" cy="40" r="2.5" fill="#b8bcc4" opacity="0.9"/>
+        <circle cx="79" cy="30" r="3.5" fill="#b8bcc4" opacity="0.85"/>
+        <circle cx="88" cy="18" r="4.5" fill="#c8ccd3" opacity="0.8"/>
+    </g>
+    {{/isdragon}}
+
+    {{#lapsed}}
+    {{#iscrackingegg}}
+    {{^lapsedmore}}
+    <g class="block-growth-sleepy">
+        <ellipse cx="60" cy="102" rx="12" ry="16" fill="#bfe9d9" stroke="#4a9c86" stroke-width="1"/>
+        <circle cx="55" cy="104" r="1.8" fill="#2f8f7a"/>
+        <circle cx="66" cy="106" r="2" fill="#2f8f7a"/>
+        <circle cx="57" cy="111" r="1.5" fill="#e98a3a"/>
+        <path d="M48 100 l4 -3 l3 4 l4 -4 l3 4 l4 -4 l4 3 l2 -1" fill="none" stroke="#2c5e52" stroke-width="1.2" stroke-linejoin="round"/>
+        <ellipse cx="61" cy="92" rx="8" ry="5" fill="#3b2a3a"/>
+        <path d="M54.5 91 q2.2 1.8 4.4 0" fill="none" stroke="#e8f6f1" stroke-width="1" stroke-linecap="round"/>
+        <ellipse cx="64" cy="95" rx="5" ry="3.4" fill="#3fb39b" transform="rotate(35 64 95)"/>
+        <circle cx="66" cy="97" r="0.6" fill="#1e4a40"/>
+        <path d="M38 112 q22 12 44 0 l1 6 q-23 12 -46 0 z" fill="#9c6b36"/>
+        <path d="M37 114 l12 4 M50 120 l12 -1 M64 119 l14 -4 M44 117 l-6 -4 M76 115 l7 -3" stroke="#6b4320" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    {{/lapsedmore}}
+    {{#lapsedmore}}
+    <g class="block-growth-asleep">
+        <ellipse cx="60" cy="102" rx="12" ry="16" fill="#bfe9d9" stroke="#4a9c86" stroke-width="1"/>
+        <circle cx="55" cy="96" r="1.8" fill="#2f8f7a"/>
+        <circle cx="64" cy="92" r="1.4" fill="#e98a3a"/>
+        <circle cx="66" cy="103" r="2" fill="#2f8f7a"/>
+        <circle cx="56" cy="108" r="1.5" fill="#e98a3a"/>
+        <path d="M38 112 q22 12 44 0 l1 6 q-23 12 -46 0 z" fill="#9c6b36"/>
+        <path d="M37 114 l12 4 M50 120 l12 -1 M64 119 l14 -4 M44 117 l-6 -4 M76 115 l7 -3" stroke="#6b4320" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M74 86 h4 l-4 4 h4 M80 75 h6 l-6 6 h6 M88 60 h8 l-8 8 h8" fill="none" stroke="#5d6fb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    {{/lapsedmore}}
+    {{/iscrackingegg}}
+    {{#atleasthatchling}}{{^isdragon}}
+    <g{{^atleastyoungdragon}} transform="translate(60 126) scale(0.8) translate(-60 -126)"{{/atleastyoungdragon}}>
+    {{^lapsedmore}}
+    <g class="block-growth-sleepy">
+        <path d="M76 120 q18 2 18 -8" fill="none" stroke="#4fa292" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="51" cy="123" rx="6" ry="3.5" fill="#2f7f70"/>
+        <ellipse cx="69" cy="123" rx="6" ry="3.5" fill="#2f7f70"/>
+        <ellipse cx="60" cy="106" rx="20" ry="18" fill="#4fa292"/>
+        <ellipse cx="60" cy="111" rx="12" ry="12" fill="#e9a666"/>
+        <path d="M42 98 q-6 14 6 22 q2 -12 -6 -22 z" fill="#2f7f70"/>
+        <path d="M78 98 q6 14 -6 22 q-2 -12 6 -22 z" fill="#2f7f70"/>
+        {{#atleastyoungdragon}}
+        <path d="M50 84 l-6 -4 l7 0 z" fill="#e3c57a"/>
+        <path d="M70 84 l6 -4 l-7 0 z" fill="#e3c57a"/>
+        {{/atleastyoungdragon}}
+        <circle cx="60" cy="92" r="13" fill="#4fa292"/>
+        <ellipse cx="60" cy="101" rx="8" ry="5" fill="#7cc4b3"/>
+        <circle cx="57" cy="102" r="0.9" fill="#1e4a40"/>
+        <circle cx="63" cy="102" r="0.9" fill="#1e4a40"/>
+        <path d="M51 90 q3 3 6 0 M63 90 q3 3 6 0" fill="none" stroke="#1e1e2a" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+    {{/lapsedmore}}
+    {{#lapsedmore}}
+    <g class="block-growth-asleep">
+        <ellipse cx="60" cy="112" rx="26" ry="14" fill="#4fa292"/>
+        <path d="M40 104 q16 -12 40 -4 q-14 10 -40 4 z" fill="#2f7f70"/>
+        <path d="M84 116 q4 10 -12 11 h-26" fill="none" stroke="#4fa292" stroke-width="5" stroke-linecap="round"/>
+        <path d="M76 98 l3 -5 l2 6 M66 97 l2 -5 l3 5" fill="#e9a666" stroke="#e9a666" stroke-width="1" stroke-linejoin="round"/>
+        <circle cx="42" cy="114" r="10" fill="#4fa292"/>
+        <ellipse cx="36" cy="118" rx="6" ry="4" fill="#7cc4b3"/>
+        <circle cx="33" cy="118" r="0.8" fill="#1e4a40"/>
+        <path d="M40 111 q3 3 6 0" fill="none" stroke="#1e1e2a" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M70 84 h5 l-5 5 h5 M79 70 h7 l-7 7 h7 M89 52 h9 l-9 9 h9" fill="none" stroke="#5d6fb8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    {{/lapsedmore}}
+    </g>
+    {{/isdragon}}{{/atleasthatchling}}
+    {{/lapsed}}
+
+    <g class="block-growth-flowers">
+        {{#flower1}}<use href="#{{plantid}}-gem" x="24" y="121"/>{{/flower1}}
+        {{#flower2}}<use href="#{{plantid}}-gemb" x="96" y="121"/>{{/flower2}}
+        {{#flower3}}<use href="#{{plantid}}-gemb" x="30" y="127"/>{{/flower3}}
+        {{#flower4}}<use href="#{{plantid}}-gem" x="90" y="127"/>{{/flower4}}
+        {{#flower5}}<use href="#{{plantid}}-gem" x="16" y="125"/>{{/flower5}}
+        {{#flower6}}<use href="#{{plantid}}-gemb" x="104" y="125"/>{{/flower6}}
+        {{#flower7}}<use href="#{{plantid}}-gemb" x="42" y="127"/>{{/flower7}}
+        {{#flower8}}<use href="#{{plantid}}-gem" x="78" y="127"/>{{/flower8}}
+    </g>
+</svg>

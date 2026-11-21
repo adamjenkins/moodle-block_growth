@@ -1,0 +1,57 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/city/scene
+
+    The "City skyline" pack's shared scene: a park in front of a distant skyline.
+    A decorative (aria-hidden) SVG background that uses no ids; other plugins
+    place students on it at the pack's scene slots.
+
+    Context variables required for this template:
+    * width - width in px
+    * height - height in px
+
+    Example context (json):
+    {
+        "width": 600,
+        "height": 300
+    }
+}}
+<svg class="block-growth-scene block-growth-scene-city" viewBox="0 0 600 300" width="{{width}}" height="{{height}}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="600" height="300" fill="#d6ecf7"/>
+    <circle cx="90" cy="46" r="22" fill="#ffe28a"/>
+    <g fill="#b8c7d3">
+        <rect x="150" y="60" width="40" height="90"/><rect x="196" y="84" width="30" height="66"/><rect x="232" y="40" width="34" height="110"/>
+        <rect x="330" y="70" width="44" height="80"/><rect x="380" y="50" width="28" height="100"/><rect x="414" y="90" width="40" height="60"/>
+        <rect x="500" y="66" width="36" height="84"/><rect x="20" y="96" width="44" height="54"/>
+    </g>
+    <g fill="#e8f1f7">
+        <rect x="158" y="70" width="6" height="6"/><rect x="172" y="70" width="6" height="6"/><rect x="240" y="52" width="6" height="6"/><rect x="254" y="66" width="6" height="6"/>
+        <rect x="340" y="82" width="6" height="6"/><rect x="356" y="96" width="6" height="6"/><rect x="386" y="62" width="6" height="6"/><rect x="510" y="78" width="6" height="6"/>
+    </g>
+    <path d="M0 140 q150 -10 300 0 q150 10 300 0 v160 h-600 z" fill="#a8cf7f"/>
+    <path d="M0 152 h600 v14 h-600 z" fill="#8f8c86"/>
+    <path d="M10 159 h30 M70 159 h30 M130 159 h30 M190 159 h30 M250 159 h30 M310 159 h30 M370 159 h30 M430 159 h30 M490 159 h30 M550 159 h30" stroke="#f3eedb" stroke-width="2"/>
+    <g>
+        <path d="M60 280 v-14 M540 270 v-14" stroke="#7a4f2a" stroke-width="3"/>
+        <circle cx="60" cy="258" r="12" fill="#5aad35"/><circle cx="540" cy="248" r="12" fill="#5aad35"/>
+    </g>
+    <path d="M250 300 q40 -60 60 -130 h20 q-10 70 -40 130 z" fill="#d9cfb6" opacity="0.7"/>
+    <g fill="#8fbf62" opacity="0.6">
+        <ellipse cx="150" cy="240" rx="40" ry="5"/><ellipse cx="440" cy="270" rx="50" ry="6"/>
+    </g>
+</svg>

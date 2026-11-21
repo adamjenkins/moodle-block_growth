@@ -71,6 +71,35 @@
     visibility: hidden;
 }
 
+/* Other packs: a faded figure (butterfly), pale then white coral (reef), dark windows (city). */
+.block-growth-svg.block-growth-lapsed .block-growth-fade {
+    filter: saturate(0.25) brightness(1.15);
+    opacity: 0.75;
+}
+
+.block-growth-svg.block-growth-lapsed .block-growth-coral {
+    fill: #fde2da;
+}
+
+.block-growth-svg.block-growth-lapsed .block-growth-coral-line {
+    stroke: #fde2da;
+}
+
+.block-growth-svg.block-growth-lapsedmore .block-growth-coral {
+    fill: #f1eee6;
+    stroke: #b9b3a3;
+    stroke-width: 0.6;
+}
+
+.block-growth-svg.block-growth-lapsedmore .block-growth-coral-line {
+    stroke: #e6e2d8;
+    stroke-dasharray: 6 3;
+}
+
+.block-growth-svg.block-growth-lapsedmore .block-growth-window {
+    fill: #4a4a4a;
+}
+
 .block-growth-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));

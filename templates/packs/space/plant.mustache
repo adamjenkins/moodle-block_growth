@@ -1,0 +1,212 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_growth/packs/space/plant
+
+    The "Space colony" pack: one student as a settlement, from a bare rock to a
+    glowing colony. A lapsed student's outpost has flickering, dimmed lights,
+    and after twice as long it goes dark and dusty (drawn smaller before the
+    domes-and-rover stage), until they complete something again. Decorative
+    (aria-hidden) SVG, viewBox 0 0 120 140, the figure's bottom centre at (60, 126).
+
+    Context variables required for this template:
+    * plantid - unique id prefix for SVG ids
+    * stage - stage number, 0 (bare rock) to 4 (glowing colony)
+    * stagekey - stage key
+    * lapsed - whether the student has lapsed (flickering, dimmed lights)
+    * lapsedmore - whether the student has lapsed for twice as long (dark and dusty)
+    * isasteroid, islandingpod, isdome, isdomerover, iscolony - the current stage
+    * atleastasteroid ... atleastcolony - stage reached or passed
+    * flower1 ... flower8 - completed-section stars and crystals to draw
+
+    Example context (json):
+    {
+        "plantid": "block-growth-art2",
+        "stage": 2,
+        "stagekey": "dome",
+        "lapsed": false,
+        "lapsedmore": false,
+        "isasteroid": false, "islandingpod": false, "isdome": true,
+        "isdomerover": false, "iscolony": false,
+        "atleastasteroid": true, "atleastlandingpod": true, "atleastdome": true,
+        "atleastdomerover": false, "atleastcolony": false,
+        "flower1": true, "flower2": false, "flower3": false, "flower4": false,
+        "flower5": false, "flower6": false, "flower7": false, "flower8": false
+    }
+}}
+<svg class="block-growth-svg{{#lapsed}} block-growth-lapsed{{/lapsed}}{{#lapsedmore}} block-growth-lapsedmore{{/lapsedmore}}" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <g id="{{plantid}}-crystal">
+            <path d="M-3 0 l-1 -6 l3 -4 l3 4 l-1 6 z" fill="#c9a2ff" stroke="#7c4fd0" stroke-width="0.6"/>
+            <path d="M1 0 l2 -4 l2.5 1 l-0.5 3 z" fill="#8fe3ff" stroke="#3f9ac4" stroke-width="0.5"/>
+            <path d="M-2 -5 l1 -3" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round"/>
+        </g>
+        <g id="{{plantid}}-star">
+            <path d="M0 -10 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5 z" fill="#ffe066" stroke="#e0a800" stroke-width="0.5"/>
+        </g>
+    </defs>
+    <ellipse cx="60" cy="126" rx="48" ry="10" fill="#9c7aa8"/>
+    <ellipse cx="60" cy="124" rx="28" ry="6" fill="#c7a9d2"/>
+    <ellipse cx="38" cy="127" rx="4" ry="1.5" fill="#7d5f8a"/>
+    <ellipse cx="84" cy="128" rx="5" ry="1.6" fill="#7d5f8a"/>
+
+    {{#isasteroid}}
+    <g class="block-growth-grow">
+        <path d="M44 124 q-7 -9 -3 -18 q5 -10 17 -10 q13 0 17 9 q4 10 -2 19 z" fill="#9aa0ab" stroke="#6b707a" stroke-width="1.2"/>
+        <path d="M50 101 q6 -4 14 -3" fill="none" stroke="#c4c9d2" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="53" cy="112" r="4" fill="#7c828d"/>
+        <circle cx="66" cy="106" r="2.6" fill="#7c828d"/>
+        <circle cx="68" cy="117" r="3.2" fill="#7c828d"/>
+        <path d="M50 110 a4 4 0 0 1 6 0" fill="none" stroke="#5d626b" stroke-width="0.8"/>
+    </g>
+    {{/isasteroid}}
+
+    {{^lapsed}}
+    {{#islandingpod}}
+    <g class="block-growth-grow" transform="translate(60 126) scale(0.8) translate(-60 -126)">
+        <path d="M46 108 l-10 17 M74 108 l10 17 M31 125 h10 M79 125 h10" stroke="#7d8597" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M60 104 v20" stroke="#7d8597" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M40 110 q0 -36 20 -36 q20 0 20 36 z" fill="#f5f6fa" stroke="#98a0b3" stroke-width="1.4"/>
+        <rect x="38" y="106" width="44" height="7" rx="3" fill="#ff8a3d"/>
+        <circle cx="60" cy="92" r="7" fill="#6fd3ff" stroke="#98a0b3" stroke-width="2.4"/>
+        <path d="M56 89 a5 5 0 0 1 5 -3" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M60 74 v-7" stroke="#98a0b3" stroke-width="1.4"/>
+        <circle cx="60" cy="66" r="2.2" fill="#ff5a5f"/>
+    </g>
+    {{/islandingpod}}
+    {{#isdome}}
+    <g class="block-growth-grow" transform="translate(60 126) scale(0.9) translate(-60 -126)">
+        <rect x="28" y="114" width="64" height="10" rx="3" fill="#8c93a8"/>
+        <path d="M36 118 h4 M48 118 h4 M60 118 h4 M72 118 h4" stroke="#ffd56b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M60 114 v-12" stroke="#3f8f3a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M60 106 q-8 -2 -9 -9 q7 0 9 7 z M60 104 q7 -3 9 -10 q-7 1 -9 8 z" fill="#5cc85a"/>
+        <path d="M32 114 a28 28 0 0 1 56 0 z" fill="#aee3f7" fill-opacity="0.6" stroke="#e3f6ff" stroke-width="2"/>
+        <path d="M40 104 a22 22 0 0 1 12 -14" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="60" cy="82" r="7" fill="#ffe066" opacity="0.35"/>
+        <circle cx="60" cy="82" r="3.4" fill="#ffe066" stroke="#e0a800" stroke-width="0.6"/>
+    </g>
+    {{/isdome}}
+    {{#isdomerover}}
+    <g class="block-growth-grow">
+        <rect x="16" y="108" width="88" height="9" rx="3" fill="#8c93a8"/>
+        <rect x="64" y="100" width="8" height="8" fill="#c3c8d6"/>
+        <path d="M44 108 v-10" stroke="#3f8f3a" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M44 101 q-7 -2 -8 -8 q6 0 8 6 z M44 99 q6 -3 8 -9 q-6 1 -8 7 z" fill="#5cc85a"/>
+        <path d="M20 108 a24 24 0 0 1 48 0 z" fill="#aee3f7" fill-opacity="0.6" stroke="#e3f6ff" stroke-width="2"/>
+        <path d="M27 99 a18 18 0 0 1 10 -12" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="44" cy="80" r="2.8" fill="#ffe066" stroke="#e0a800" stroke-width="0.6"/>
+        <path d="M70 108 a15 15 0 0 1 30 0 z" fill="#d3e7f3" stroke="#98a0b3" stroke-width="1.2"/>
+        <circle cx="80" cy="102" r="2.4" fill="#ffd56b"/>
+        <circle cx="90" cy="102" r="2.4" fill="#ffd56b"/>
+        <path d="M82 112 l5 -14" stroke="#7d8597" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="87" cy="97" r="2.4" fill="#ff5a5f"/>
+        <rect x="56" y="111" width="34" height="9" rx="3" fill="#ffb347" stroke="#d9822b" stroke-width="1"/>
+        <rect x="60" y="106" width="13" height="6" rx="2" fill="#6fd3ff" stroke="#d9822b" stroke-width="0.8"/>
+        <circle cx="62" cy="122" r="4" fill="#4a4f5c" stroke="#2f333c" stroke-width="1"/>
+        <circle cx="73" cy="122" r="4" fill="#4a4f5c" stroke="#2f333c" stroke-width="1"/>
+        <circle cx="84" cy="122" r="4" fill="#4a4f5c" stroke="#2f333c" stroke-width="1"/>
+        <circle cx="62" cy="122" r="1.3" fill="#c3c8d6"/>
+        <circle cx="73" cy="122" r="1.3" fill="#c3c8d6"/>
+        <circle cx="84" cy="122" r="1.3" fill="#c3c8d6"/>
+    </g>
+    {{/isdomerover}}
+    {{/lapsed}}
+
+    {{#iscolony}}
+    <g class="block-growth-grow">
+        <rect x="12" y="114" width="96" height="10" rx="3" fill="#8c93a8"/>
+        <rect x="22" y="40" width="10" height="76" fill="#c3c8d6" stroke="#8c93a8" stroke-width="1"/>
+        <path d="M22 56 h10 M22 74 h10 M22 92 h10" stroke="#8c93a8" stroke-width="1"/>
+        <rect x="25" y="62" width="4" height="5" fill="#ffd56b"/>
+        <rect x="25" y="80" width="4" height="5" fill="#ffd56b"/>
+        <path d="M27 40 v-6" stroke="#8c93a8" stroke-width="1.4"/>
+        <circle cx="27" cy="31" r="7" fill="#ff5a5f" opacity="0.3"/>
+        <circle cx="27" cy="31" r="3.4" fill="#ff5a5f" stroke="#c8343a" stroke-width="0.6"/>
+        <rect x="40" y="70" width="44" height="46" rx="4" fill="#e3e6ef" stroke="#98a0b3" stroke-width="1.2"/>
+        <path d="M40 70 a22 22 0 0 1 44 0 z" fill="#aee3f7" fill-opacity="0.75" stroke="#e3f6ff" stroke-width="2"/>
+        <path d="M62 70 v-8" stroke="#3f8f3a" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M62 64 q-7 -2 -8 -8 q6 0 8 6 z M62 62 q6 -3 8 -9 q-6 1 -8 7 z" fill="#5cc85a"/>
+        <path d="M46 62 a16 16 0 0 1 8 -9" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="45" y="76" width="9" height="8" rx="1.5" fill="#ffd56b"/>
+        <rect x="58" y="76" width="9" height="8" rx="1.5" fill="#ffd56b"/>
+        <rect x="71" y="76" width="9" height="8" rx="1.5" fill="#ffd56b"/>
+        <rect x="45" y="89" width="9" height="8" rx="1.5" fill="#ffd56b"/>
+        <rect x="71" y="89" width="9" height="8" rx="1.5" fill="#ffd56b"/>
+        <path d="M24 116 a14 14 0 0 1 28 0 z" fill="#aee3f7" fill-opacity="0.8" stroke="#e3f6ff" stroke-width="1.6"/>
+        <circle cx="38" cy="110" r="2.6" fill="#ffd56b"/>
+        <path d="M68 116 a17 17 0 0 1 34 0 z" fill="#d3e7f3" stroke="#98a0b3" stroke-width="1.2"/>
+        <circle cx="79" cy="109" r="2.6" fill="#ffd56b"/>
+        <circle cx="91" cy="109" r="2.6" fill="#ffd56b"/>
+        <path d="M54 116 v-10 h8 v10" fill="#ff8a3d"/>
+        <path d="M104 116 v-62" stroke="#7d8597" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="104" y="55" width="6" height="9" fill="#ff5a7a"/>
+        <rect x="104" y="58" width="6" height="3" fill="#ffe066"/>
+    </g>
+    {{/iscolony}}
+
+    {{#lapsed}}{{#atleastlandingpod}}{{^iscolony}}
+    <g{{#islandingpod}} transform="translate(60 126) scale(0.7) translate(-60 -126)"{{/islandingpod}}{{#isdome}} transform="translate(60 126) scale(0.85) translate(-60 -126)"{{/isdome}}>
+    {{^lapsedmore}}
+    <g class="block-growth-flicker">
+        <rect x="22" y="110" width="76" height="10" rx="3" fill="#6f7487"/>
+        <path d="M30 115 h4 M42 115 h4 M74 115 h4 M86 115 h4" stroke="#8a7a3a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M30 110 v-12" stroke="#5d6272" stroke-width="1.6"/>
+        <rect x="18" y="92" width="22" height="8" fill="#3e4a7a" stroke="#2a3258" stroke-width="0.8" transform="rotate(-24 30 98)"/>
+        <path d="M24 92 l4 8 M30 90 l4 8" stroke="#5a6aa0" stroke-width="0.6" transform="rotate(-24 30 98)"/>
+        <path d="M52 110 v-9" stroke="#4f6b3a" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M52 103 q-6 1 -8 6 q5 0 8 -4 z M52 102 q5 0 7 5 q-5 0 -7 -3 z" fill="#6f8f4a"/>
+        <path d="M30 110 a22 22 0 0 1 44 0 z" fill="#6f8aa0" fill-opacity="0.7" stroke="#a9bccb" stroke-width="1.8"/>
+        <circle cx="52" cy="85" r="2.8" fill="#7a6a2a" stroke="#5a4e20" stroke-width="0.6"/>
+        <rect x="74" y="94" width="20" height="16" rx="2" fill="#9aa0b0" stroke="#6f7487" stroke-width="1"/>
+        <rect x="79" y="99" width="5" height="5" fill="#8a7a3a"/>
+        <rect x="86" y="99" width="5" height="5" fill="#4a4636"/>
+        <path d="M90 94 q2 -10 10 -9 q4 1 4 6" fill="none" stroke="#6f7487" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="104" cy="92" r="2" fill="#8a4a4c"/>
+    </g>
+    {{/lapsedmore}}
+    {{#lapsedmore}}
+    <g class="block-growth-dusty">
+        <rect x="22" y="110" width="76" height="10" rx="3" fill="#6e6458"/>
+        <path d="M26 120 l18 -14 l4 2 l-16 12 z" fill="#5a5048" stroke="#433b33" stroke-width="0.8"/>
+        <path d="M52 110 q-2 -6 -7 -6" fill="none" stroke="#6b5c46" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M30 110 a22 22 0 0 1 44 0 z" fill="#8a7f72" stroke="#a69a8a" stroke-width="1.8"/>
+        <path d="M44 92 l5 6 l-3 4 l6 8 M58 90 l-2 5 l4 3" fill="none" stroke="#4a4036" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="52" cy="85" r="2.8" fill="#5a5048"/>
+        <rect x="74" y="94" width="20" height="16" rx="2" fill="#7d7266" stroke="#5a5048" stroke-width="1"/>
+        <rect x="79" y="99" width="5" height="5" fill="#433b33"/>
+        <rect x="86" y="99" width="5" height="5" fill="#433b33"/>
+        <path d="M90 94 q6 -4 8 2 q1 6 4 10" fill="none" stroke="#5a5048" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="102" cy="107" r="2" fill="#5a5048"/>
+        <ellipse cx="34" cy="118" rx="15" ry="5" fill="#b59f86"/>
+        <ellipse cx="84" cy="118" rx="16" ry="5" fill="#b59f86"/>
+        <ellipse cx="60" cy="120" rx="12" ry="3.5" fill="#a58f78"/>
+    </g>
+    {{/lapsedmore}}
+    </g>
+    {{/iscolony}}{{/atleastlandingpod}}{{/lapsed}}
+
+    <g class="block-growth-flowers">
+        {{#flower1}}<use href="#{{plantid}}-crystal" x="24" y="124"/>{{/flower1}}
+        {{#flower2}}<use href="#{{plantid}}-star" x="96" y="124"/>{{/flower2}}
+        {{#flower3}}<use href="#{{plantid}}-star" x="30" y="126"/>{{/flower3}}
+        {{#flower4}}<use href="#{{plantid}}-crystal" x="90" y="126"/>{{/flower4}}
+        {{#flower5}}<use href="#{{plantid}}-crystal" x="17" y="127"/>{{/flower5}}
+        {{#flower6}}<use href="#{{plantid}}-star" x="103" y="127"/>{{/flower6}}
+        {{#flower7}}<use href="#{{plantid}}-star" x="11" y="129"/>{{/flower7}}
+        {{#flower8}}<use href="#{{plantid}}-crystal" x="109" y="129"/>{{/flower8}}
+    </g>
+</svg>
