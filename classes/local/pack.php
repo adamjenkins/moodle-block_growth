@@ -26,7 +26,9 @@ namespace block_growth\local;
  * - templates/packs/<id>/plant.mustache: one student, as a decorative SVG;
  * - templates/packs/<id>/scene.mustache: the shared background, as a decorative SVG;
  * - optionally the lang strings pack_<id>, stage_<key>, celebration_<id>,
- *   lapsedtext_<id> and lapsedtextother_<id>, which take precedence over the JSON names.
+ *   lapsedtext_<id>, lapsedtextother_<id>, lapsedmoretext_<id> and lapsedmoretextother_<id>,
+ *   which take precedence over the JSON names and the generic strings.
+ * A pack with haslapsed draws "lapsed" (level 1) and "lapsedmore" (level 2) in its plant template.
  * Stage keys must be unique across all packs.
  *
  * @package    block_growth

@@ -27,8 +27,9 @@
     * text - progress text, e.g. "You've grown: 7 of 12 activities complete"
     * stagetext - e.g. "Stage: sapling"
     * sectionstext - completed sections line, or empty
-    * wilted - whether the student has lapsed (the plant droops, the chicken is a duck)
-    * wiltedtext - the pack's encouragement shown when lapsed
+    * wilted - whether the student has lapsed (yellow then falling leaves, a goose then a turkey)
+    * lapselevel - 0 active, 1 lapsed, 2 lapsed for twice as long
+    * wiltedtext - the pack's encouragement for the lapse level
     * label - name of the student or course, for plants shown in a list
     * url - link for the label
     * compact - smaller plant, in a list
@@ -46,6 +47,7 @@
         "stagetext": "Stage: sapling",
         "sectionstext": "Sections complete: 1",
         "wilted": false,
+        "lapselevel": 0,
         "wiltedtext": "",
         "label": "",
         "url": "",

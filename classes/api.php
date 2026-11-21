@@ -35,7 +35,8 @@ require_once($CFG->libdir . '/completionlib.php');
  * is fresh.
  *
  * Stage arrays have the keys: stage (int index into the pack's stages), stagekey,
- * stagename, lapsed (bool), percent (int, floored), completed (int), total (int).
+ * stagename, lapsed (bool), lapselevel (int: 0 active, 1 lapsed, 2 lapsed for twice the
+ * wilting days; lapsed is lapselevel > 0), percent (int, floored), completed (int), total (int).
  *
  * @package    block_growth
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -151,11 +152,13 @@ class api {
         }
         $pack = pack::get($settings['pack']);
         $stage = stages::stage($progress, $settings);
+        $level = stages::lapse_level($progress, $settings);
         return [
             'stage' => $stage,
             'stagekey' => $pack->stages[$stage]['key'],
             'stagename' => $pack->stages[$stage]['name'],
-            'lapsed' => stages::wilted($progress, $settings),
+            'lapsed' => $level > 0,
+            'lapselevel' => $level,
             'percent' => (int)floor($progress->percentage()),
             'completed' => $progress->completed,
             'total' => $progress->total,

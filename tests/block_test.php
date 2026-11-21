@@ -181,6 +181,12 @@ final class block_test extends \advanced_testcase {
             $this->assertStringContainsString('A &lt;b&gt;name&lt;/b&gt;', $html);
             $this->assertStringNotContainsString('[[', $html);
             $this->assertSame(in_array($i, [1, 2, 3, 4], true), strpos($html, 'block-growth-wilted') !== false, "stage $i");
+            // 30 days is past twice the default 14: the deeper lapse and its text.
+            $this->assertSame(
+                in_array($i, [1, 2, 3, 4], true),
+                strpos($html, get_string('lapsedmoretextother_tree', 'block_growth')) !== false,
+                "stage $i text"
+            );
             $this->assertSame(3, substr_count($html, '-flower" x='), "stage $i flowers");
         }
     }

@@ -47,8 +47,9 @@ block in that course are ignored.
   is reached (tree: 25, 50, 75; barnyard: 34, 67).
 - Flowers for completed sections (on).
 - Gentle wilting (off): a growing student who has completed nothing for a number of
-  days (14) lapses a little. The tree droops; the chicken turns into a duck. Growth is
-  never lost, and the next completion brings them back.
+  days (14) lapses a little, and a little more after twice as many days. The tree's
+  leaves turn yellow, then brown, and fall; the chicken turns into a goose, then a
+  turkey. Growth is never lost, and the next completion brings them back.
 
 ## Theme packs
 
@@ -61,7 +62,8 @@ A pack is data plus templates, so a new one needs no code:
   0 0 120 140);
 - `templates/packs/<id>/scene.mustache`: a shared background, a decorative SVG;
 - optionally the language strings `pack_<id>`, `stage_<key>`, `celebration_<id>`,
-  `lapsedtext_<id>` and `lapsedtextother_<id>`.
+  `lapsedtext_<id>`, `lapsedtextother_<id>`, `lapsedmoretext_<id>` and
+  `lapsedmoretextother_<id>`.
 
 Stage keys must be unique across packs.
 
@@ -72,11 +74,13 @@ Stage keys must be unique across packs.
 - `is_configured(int $courseid): bool`: the course has a Growth block and completion tracking.
 - `get_course_pack(int $courseid): \block_growth\local\pack`: `id`, `name`, `stages`
   (`[['key', 'name'], ...]`), `haslapsed`, `template` (plant template, context as in
-  `\block_growth\output\plant::art_context()`), `scene` (`template`, context `width`
+  `\block_growth\output\plant::art_context()`: `lapsed` for level 1 or more,
+  `lapsedmore` for level 2), `scene` (`template`, context `width`
   and `height`; `slots`).
 - `get_user_stage(int $courseid, int $userid): ?array` and
   `get_course_stages(int $courseid, ?array $userids = null): array` (userid => stage):
-  `stage`, `stagekey`, `stagename`, `lapsed`, `percent`, `completed`, `total`. Null or
+  `stage`, `stagekey`, `stagename`, `lapsed` (bool), `lapselevel` (0 active, 1 lapsed,
+  2 lapsed for twice the wilting days), `percent`, `completed`, `total`. Null or
   omitted for users completion does not track.
 
 Results come from the per-user progress cache, which every completion event clears.

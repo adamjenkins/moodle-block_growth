@@ -27,6 +27,9 @@ class stages {
     /** @var int Most section flowers a plant shows. */
     const MAXFLOWERS = 8;
 
+    /** @var int Deepest lapse level, reached after this many times the wilting days. */
+    const MAXLAPSE = 2;
+
     /** @var array Default settings (thresholds come from the pack). */
     const DEFAULTS = [
         'title' => '',
@@ -117,7 +120,8 @@ class stages {
     }
 
     /**
-     * Whether the student has lapsed: nothing completed for the set number of days.
+     * How far the student has lapsed: 0 active, 1 nothing completed for the set number of
+     * days, 2 nothing completed for twice that.
      *
      * Only a growing plant lapses: the first stage has nothing to lose and the last is done.
      * Earned growth is never taken away; the next completion ends the lapse.
@@ -125,17 +129,33 @@ class stages {
      * @param progress $progress
      * @param array $settings From {@see settings()}.
      * @param int|null $now Current time, for tests.
-     * @return bool
+     * @return int 0, 1 or 2 (MAXLAPSE).
      */
-    public static function wilted(progress $progress, array $settings, ?int $now = null): bool {
+    public static function lapse_level(progress $progress, array $settings, ?int $now = null): int {
         if (empty($settings['wilting']) || !$progress->lastcompletion || !pack::get($settings['pack'])->haslapsed) {
-            return false;
+            return 0;
         }
         $stage = self::stage($progress, $settings);
         if ($stage === 0 || $stage === pack::get($settings['pack'])->last()) {
-            return false;
+            return 0;
         }
-        $now = $now ?? time();
-        return $now - $progress->lastcompletion > $settings['wiltdays'] * DAYSECS;
+        $idle = ($now ?? time()) - $progress->lastcompletion;
+        $days = $settings['wiltdays'] * DAYSECS;
+        if ($idle > self::MAXLAPSE * $days) {
+            return self::MAXLAPSE;
+        }
+        return $idle > $days ? 1 : 0;
+    }
+
+    /**
+     * Whether the student has lapsed at all.
+     *
+     * @param progress $progress
+     * @param array $settings From {@see settings()}.
+     * @param int|null $now Current time, for tests.
+     * @return bool
+     */
+    public static function wilted(progress $progress, array $settings, ?int $now = null): bool {
+        return self::lapse_level($progress, $settings, $now) > 0;
     }
 }

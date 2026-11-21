@@ -23,13 +23,16 @@
     (aria-hidden) SVG with viewBox 0 0 120 140, the figure's bottom centre at
     (60, 126). Other plugins render it through \block_growth\api::get_course_pack().
     Here the growing parts carry class "block-growth-foliage", which the lapsed
-    state droops, and "block-growth-grow", which grows in on page load.
+    state droops, "block-growth-leaf", which turns yellow when lapsed and brown when
+    lapsed for long ("block-growth-leaf-drop" leaves then fall), and
+    "block-growth-grow", which grows in on page load.
 
     Context variables required for this template:
     * plantid - unique id prefix for SVG ids
     * stage - stage number, 0 (seed) to 5 (full tree)
     * stagekey - stage key
-    * lapsed - whether the student has lapsed (gentle wilting)
+    * lapsed - whether the student has lapsed (yellow leaves)
+    * lapsedmore - whether the student has lapsed for twice as long (brown, falling leaves)
     * isseed, issprout, isseedling, issapling, isyoungtree, isfulltree - the current stage
     * atleastseed ... atleastfulltree - stage reached or passed
     * flower1 ... flower8 - completed-section flowers to draw
@@ -40,6 +43,7 @@
         "stage": 4,
         "stagekey": "youngtree",
         "lapsed": false,
+        "lapsedmore": false,
         "isseed": false, "issprout": false, "isseedling": false,
         "issapling": false, "isyoungtree": true, "isfulltree": false,
         "atleastseed": true, "atleastsprout": true, "atleastseedling": true,
@@ -48,7 +52,7 @@
         "flower5": false, "flower6": false, "flower7": false, "flower8": false
     }
 }}
-<svg class="block-growth-svg{{#lapsed}} block-growth-lapsed{{/lapsed}}" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<svg class="block-growth-svg{{#lapsed}} block-growth-lapsed{{/lapsed}}{{#lapsedmore}} block-growth-lapsedmore{{/lapsedmore}}" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs>
         <g id="{{plantid}}-flower">
             <circle cx="0" cy="-3" r="2.4" fill="#f4a6c6"/>
@@ -72,18 +76,18 @@
     {{#issprout}}
     <g class="block-growth-foliage block-growth-grow">
         <path d="M60 122 Q59 112 60 102" fill="none" stroke="#4a8c2a" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M60 106 q-11 -8 -15 1 q8 5 15 -1 z" fill="#6cbf3f"/>
-        <path d="M60 103 q11 -8 15 1 q-8 5 -15 -1 z" fill="#5aad35"/>
+        <path class="block-growth-leaf" d="M60 106 q-11 -8 -15 1 q8 5 15 -1 z" fill="#6cbf3f"/>
+        <path class="block-growth-leaf block-growth-leaf-drop" d="M60 103 q11 -8 15 1 q-8 5 -15 -1 z" fill="#5aad35"/>
     </g>
     {{/issprout}}
 
     {{#isseedling}}
     <g class="block-growth-foliage block-growth-grow">
         <path d="M60 122 Q58 104 60 84" fill="none" stroke="#4a8c2a" stroke-width="3" stroke-linecap="round"/>
-        <path d="M60 110 q-14 -9 -19 2 q10 6 19 -2 z" fill="#6cbf3f"/>
-        <path d="M60 104 q14 -9 19 2 q-10 6 -19 -2 z" fill="#5aad35"/>
-        <path d="M60 94 q-12 -9 -16 1 q8 6 16 -1 z" fill="#5aad35"/>
-        <path d="M60 88 q12 -10 17 0 q-9 6 -17 0 z" fill="#6cbf3f"/>
+        <path class="block-growth-leaf" d="M60 110 q-14 -9 -19 2 q10 6 19 -2 z" fill="#6cbf3f"/>
+        <path class="block-growth-leaf block-growth-leaf-drop" d="M60 104 q14 -9 19 2 q-10 6 -19 -2 z" fill="#5aad35"/>
+        <path class="block-growth-leaf" d="M60 94 q-12 -9 -16 1 q8 6 16 -1 z" fill="#5aad35"/>
+        <path class="block-growth-leaf block-growth-leaf-drop" d="M60 88 q12 -10 17 0 q-9 6 -17 0 z" fill="#6cbf3f"/>
     </g>
     {{/isseedling}}
 
@@ -91,10 +95,10 @@
     <g class="block-growth-foliage block-growth-grow">
         <path d="M60 123 Q59 96 60 70" fill="none" stroke="#7a4f2a" stroke-width="4.5" stroke-linecap="round"/>
         <path d="M60 92 q-8 -4 -12 -10" fill="none" stroke="#7a4f2a" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="47" cy="72" r="13" fill="#4f9a34"/>
-        <circle cx="73" cy="72" r="13" fill="#4f9a34"/>
-        <circle cx="60" cy="60" r="19" fill="#5aad35"/>
-        <circle cx="54" cy="54" r="7" fill="#7cc95a" opacity="0.6"/>
+        <circle class="block-growth-leaf" cx="47" cy="72" r="13" fill="#4f9a34"/>
+        <circle class="block-growth-leaf block-growth-leaf-drop" cx="73" cy="72" r="13" fill="#4f9a34"/>
+        <circle class="block-growth-leaf" cx="60" cy="60" r="19" fill="#5aad35"/>
+        <circle class="block-growth-leaf block-growth-leaf-drop" cx="54" cy="54" r="7" fill="#7cc95a" opacity="0.6"/>
     </g>
     {{/issapling}}
 
@@ -102,11 +106,11 @@
     <g class="block-growth-foliage block-growth-grow">
         <path d="M54 124 Q58 96 58 60 L62 60 Q62 96 66 124 Z" fill="#7a4f2a"/>
         <path d="M59 88 q-12 -4 -18 -14 M61 82 q12 -4 17 -13" fill="none" stroke="#7a4f2a" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="38" cy="62" r="17" fill="#43892c"/>
-        <circle cx="82" cy="62" r="17" fill="#43892c"/>
-        <circle cx="60" cy="68" r="18" fill="#4f9a34"/>
-        <circle cx="60" cy="46" r="24" fill="#5aad35"/>
-        <circle cx="52" cy="38" r="9" fill="#7cc95a" opacity="0.6"/>
+        <circle class="block-growth-leaf" cx="38" cy="62" r="17" fill="#43892c"/>
+        <circle class="block-growth-leaf block-growth-leaf-drop" cx="82" cy="62" r="17" fill="#43892c"/>
+        <circle class="block-growth-leaf" cx="60" cy="68" r="18" fill="#4f9a34"/>
+        <circle class="block-growth-leaf" cx="60" cy="46" r="24" fill="#5aad35"/>
+        <circle class="block-growth-leaf block-growth-leaf-drop" cx="52" cy="38" r="9" fill="#7cc95a" opacity="0.6"/>
     </g>
     {{/isyoungtree}}
 
@@ -131,6 +135,20 @@
         </g>
     </g>
     {{/isfulltree}}
+
+    {{#lapsedmore}}
+    <g class="block-growth-fallen">
+        <path d="M36 122 q4 -4 8 0 q-4 3 -8 0 z" fill="#9a6a35"/>
+        <path d="M70 124 q4 -4 8 0 q-4 3 -8 0 z" fill="#b07a3c" transform="rotate(20 74 124)"/>
+        <path d="M82 121 q3 -3 7 0 q-3 3 -7 0 z" fill="#8a5a2b"/>
+        <path d="M46 125 q3 -3 7 0 q-3 3 -7 0 z" fill="#c08a40" transform="rotate(-15 50 125)"/>
+    </g>
+    <g class="block-growth-falling">
+        <path d="M80 90 q3 -3 6 0 q-3 3 -6 0 z" fill="#a8743a"/>
+        <path d="M34 100 q3 -3 6 0 q-3 3 -6 0 z" fill="#9a6a35"/>
+        <path d="M90 108 q3 -3 6 0 q-3 3 -6 0 z" fill="#c08a40"/>
+    </g>
+    {{/lapsedmore}}
 
     {{#atleastsapling}}
     <g class="block-growth-flowers block-growth-foliage">

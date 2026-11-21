@@ -125,7 +125,7 @@ final class api_test extends \advanced_testcase {
         $stage = api::get_user_stage((int)$course->id, (int)$s1->id);
         // 2 of 3 = 66%: under the 67% young chicken threshold, so a chick.
         $this->assertSame([
-            'stage' => 2, 'stagekey' => 'chick', 'stagename' => 'Chick', 'lapsed' => false,
+            'stage' => 2, 'stagekey' => 'chick', 'stagename' => 'Chick', 'lapsed' => false, 'lapselevel' => 0,
             'percent' => 66, 'completed' => 2, 'total' => 3,
         ], $stage);
         $this->assertNull(api::get_user_stage((int)$course->id, (int)$teacher->id), 'teachers are not tracked');
@@ -153,7 +153,16 @@ final class api_test extends \advanced_testcase {
         \block_growth\local\progress::invalidate((int)$course->id, (int)$s1->id);
         $stage = api::get_user_stage((int)$course->id, (int)$s1->id);
         $this->assertTrue($stage['lapsed']);
+        $this->assertSame(1, $stage['lapselevel'], '5 days: past 3, not past 6');
         $this->assertSame('hatching', $stage['stagekey'], 'lapsing never takes growth away');
+
+        $DB->set_field('course_modules_completion', 'timemodified', time() - 7 * DAYSECS, ['userid' => $s1->id]);
+        \cache::make('core', 'completion')->purge();
+        \block_growth\local\progress::invalidate((int)$course->id, (int)$s1->id);
+        $stage = api::get_user_stage((int)$course->id, (int)$s1->id);
+        $this->assertTrue($stage['lapsed']);
+        $this->assertSame(2, $stage['lapselevel'], '7 days: past twice 3');
+        $this->assertSame('hatching', $stage['stagekey']);
     }
 
     public function test_every_pack_template_renders(): void {
@@ -163,27 +172,37 @@ final class api_test extends \advanced_testcase {
         $output = $page->get_renderer('block_growth');
         foreach (pack::all() as $pack) {
             foreach (array_keys($pack->stages) as $stage) {
-                foreach ([false, true] as $lapsed) {
-                    $html = $output->render_from_template($pack->template, plant::art_context($pack, $stage, $lapsed, 2));
+                foreach ([0, 1, 2] as $level) {
+                    $html = $output->render_from_template($pack->template, plant::art_context($pack, $stage, $level, 2));
                     $this->assertStringContainsString('<svg', $html, "$pack->id $stage");
                     $this->assertStringContainsString('aria-hidden="true"', $html);
                     $this->assertStringNotContainsString('[[', $html);
-                    $this->assertSame($lapsed, strpos($html, 'block-growth-lapsed') !== false);
+                    $this->assertSame($level > 0, strpos($html, 'block-growth-lapsed') !== false);
+                    $this->assertSame($level > 1, strpos($html, 'block-growth-lapsedmore') !== false);
                 }
             }
             $scene = $output->render_from_template($pack->scene['template'], ['width' => 640, 'height' => 320]);
             $this->assertStringContainsString('width="640"', $scene);
             $this->assertStringNotContainsString(' id="', $scene, 'scenes use no ids');
         }
-        // The barnyard draws a duck for a lapsed chick, and no duck otherwise.
+        // The barnyard draws a goose for a lapsed chick, a turkey after twice as long, and neither otherwise.
         $barnyard = pack::get('barnyard');
-        $this->assertStringContainsString(
-            'block-growth-duck',
-            $output->render_from_template($barnyard->template, plant::art_context($barnyard, 2, true))
-        );
+        $draw = fn(int $level) => $output->render_from_template($barnyard->template, plant::art_context($barnyard, 2, $level));
+        $this->assertStringNotContainsString('block-growth-goose', $draw(0));
+        $this->assertStringNotContainsString('block-growth-turkey', $draw(0));
+        $this->assertStringContainsString('block-growth-goose', $draw(1));
+        $this->assertStringNotContainsString('block-growth-turkey', $draw(1));
+        $this->assertStringContainsString('block-growth-turkey', $draw(2));
+        $this->assertStringNotContainsString('block-growth-goose', $draw(2));
+        // The tree's leaves fall only at the deeper lapse.
+        $tree = pack::get('tree');
         $this->assertStringNotContainsString(
-            'block-growth-duck',
-            $output->render_from_template($barnyard->template, plant::art_context($barnyard, 2, false))
+            'block-growth-falling',
+            $output->render_from_template($tree->template, plant::art_context($tree, 3, 1))
+        );
+        $this->assertStringContainsString(
+            'block-growth-falling',
+            $output->render_from_template($tree->template, plant::art_context($tree, 3, 2))
         );
     }
 }

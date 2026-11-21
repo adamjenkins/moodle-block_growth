@@ -176,6 +176,11 @@ final class progress_test extends \advanced_testcase {
         $on = stages::settings((object)['wilting' => 1, 'wiltdays' => 14]);
         $this->assertTrue(stages::wilted($progress, $on, $now));
         $this->assertFalse(stages::wilted($progress, $on, 1000000 + 13 * DAYSECS), 'recent completion');
+        $this->assertSame(0, stages::lapse_level($progress, $on, 1000000 + 13 * DAYSECS));
+        $this->assertSame(1, stages::lapse_level($progress, $on, $now));
+        $this->assertSame(1, stages::lapse_level($progress, $on, 1000000 + 28 * DAYSECS), 'level 2 only after twice the days');
+        $this->assertSame(2, stages::lapse_level($progress, $on, 1000000 + 29 * DAYSECS));
+        $this->assertSame(2, stages::lapse_level($progress, $on, 1000000 + 400 * DAYSECS), 'never deeper than 2');
         // Wilting never changes the stage.
         $this->assertSame(stages::stage($progress, $off), stages::stage($progress, $on));
 

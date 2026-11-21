@@ -83,7 +83,9 @@ class plant implements \renderable, \templatable {
         $pack = pack::get($this->settings['pack']);
         $stage = stages::stage($this->progress, $this->settings);
         $key = $pack->stages[$stage]['key'];
-        $lapsed = stages::wilted($this->progress, $this->settings);
+        $level = stages::lapse_level($this->progress, $this->settings);
+        $lapsed = $level > 0;
+        $wiltkey = ($level > 1 ? 'lapsedmoretext' : 'lapsedtext') . ($this->label === null ? '' : 'other');
         $flowers = $this->settings['sectionflowers'] ? min($this->progress->sectionscompleted, stages::MAXFLOWERS) : 0;
         $self = $this->label === null;
 
@@ -98,14 +100,15 @@ class plant implements \renderable, \templatable {
             'stagetext' => get_string('stagetext', 'block_growth', $pack->stages[$stage]['name']),
             'sectionstext' => $flowers ? get_string('sectionstext', 'block_growth', $this->progress->sectionscompleted) : '',
             'wilted' => $lapsed,
-            'wiltedtext' => $lapsed ? $pack->get_string($self ? 'lapsedtext' : 'lapsedtextother') : '',
+            'lapselevel' => $level,
+            'wiltedtext' => $lapsed ? $pack->get_string($wiltkey) : '',
             'label' => $this->label,
             'url' => $this->url ? $this->url->out(false) : '',
             'compact' => !$self,
             'celebrate' => $this->celebrate,
             'celebrationtext' => $this->celebrate ? $pack->get_string('celebration') : '',
             'preference' => \block_growth\local\celebration::preference($this->courseid),
-            'art' => $output->render_from_template($pack->template, self::art_context($pack, $stage, $lapsed, $flowers)),
+            'art' => $output->render_from_template($pack->template, self::art_context($pack, $stage, $level, $flowers)),
         ];
     }
 
@@ -114,16 +117,17 @@ class plant implements \renderable, \templatable {
      *
      * @param pack $pack
      * @param int $stage
-     * @param bool $lapsed
+     * @param int $lapselevel 0 active, 1 lapsed, 2 lapsed for twice as long (stages::lapse_level()).
      * @param int $flowers Completed-section flowers to draw, 0 to MAXFLOWERS.
      * @return array
      */
-    public static function art_context(pack $pack, int $stage, bool $lapsed, int $flowers = 0): array {
+    public static function art_context(pack $pack, int $stage, int $lapselevel, int $flowers = 0): array {
         $art = [
             'plantid' => \html_writer::random_id('block-growth-art'),
             'stage' => $stage,
             'stagekey' => $pack->stages[$stage]['key'],
-            'lapsed' => $lapsed,
+            'lapsed' => $lapselevel > 0,
+            'lapsedmore' => $lapselevel > 1,
         ];
         foreach ($pack->keys() as $i => $k) {
             $art['is' . $k] = $stage === $i;
