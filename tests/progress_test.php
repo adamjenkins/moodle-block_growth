@@ -209,7 +209,9 @@ final class progress_test extends \advanced_testcase {
 
     public function test_packs_discovered(): void {
         $packs = pack::all();
-        $this->assertSame(['barnyard', 'butterfly', 'city', 'dragon', 'reef', 'snowman', 'space', 'tree'], array_keys($packs));
+        $this->assertSame(['barnyard', 'butterfly', 'city', 'dragon', 'snowman', 'space', 'tree'], array_keys($packs));
+        // A removed or unknown pack id (reef was removed) falls back to the default.
+        $this->assertSame('tree', pack::get('reef')->id);
         // Stage keys are unique across packs, and every pack has all its own strings.
         $keys = array_merge(...array_map(fn(pack $p) => $p->keys(), array_values($packs)));
         $this->assertSame(count($keys), count(array_unique($keys)));

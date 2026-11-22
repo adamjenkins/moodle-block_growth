@@ -41,11 +41,10 @@ A course has one set of settings: those of the first Growth block added to the c
 block in that course are ignored.
 
 - Custom label (block title; per block).
-- Theme, one of eight:
+- Theme, one of seven:
   - **Tree**: seed, sprout, seedling, sapling, young tree, full tree in bloom.
   - **Barnyard**: egg, hatching egg, chick, young chicken, full-grown chicken.
   - **Butterfly meadow**: butterfly egg, caterpillar, fat caterpillar, chrysalis, butterfly.
-  - **Coral reef**: polyp, coral bud, branching coral, coral with fish, reef with sea turtle.
   - **City skyline**: empty plot, foundations, small house, apartment block, skyscraper.
   - **Dragon's nest**: dragon egg, cracking egg, hatchling, young dragon, grown dragon.
   - **Space colony**: bare rock, landing pod, dome, domes and rover, glowing colony.

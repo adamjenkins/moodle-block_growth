@@ -10,5 +10,5 @@
 - Wilting has two levels: after the set days the tree's leaves turn yellow and the
   chicken becomes a goose; after twice as long the leaves turn brown and fall and the
   goose becomes a turkey. The API adds `lapselevel` to each stage row.
-- Six more themes, each with its own lapse pictures and shared scene: Butterfly meadow,
-  Coral reef, City skyline, Dragon's nest, Space colony and Snowman.
+- Five more themes, each with its own lapse pictures and shared scene: Butterfly meadow,
+  City skyline, Dragon's nest, Space colony and Snowman.
