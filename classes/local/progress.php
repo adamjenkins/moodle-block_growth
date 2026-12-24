@@ -36,6 +36,9 @@ class progress {
     /** @var int Seconds a cached entry is trusted, to catch time- and group-based availability changes. */
     const MAXAGE = 600;
 
+    /** @var int Users read from and written to the cache together by {@see for_users()}. */
+    const CHUNK = 100;
+
     /** @var int Total tracked activities the user can see. */
     public $total = 0;
 
@@ -78,21 +81,49 @@ class progress {
      * @return progress|null Null when completion is off or the user is not tracked.
      */
     public static function for_user(\stdClass $course, int $userid): ?progress {
-        $cache = \cache::make('block_growth', 'progress');
-        $key = self::cache_key((int)$course->id, $userid);
-        $cached = $cache->get($key);
-        $rev = (int)($course->cacherev ?? 0);
-        if (is_array($cached) && $cached['cacherev'] === $rev && $cached['computed'] > time() - self::MAXAGE) {
-            return $cached['tracked'] ? self::from_array($cached) : null;
-        }
+        return self::for_users($course, [$userid])[$userid];
+    }
 
-        $progress = self::compute($course, $userid);
-        $data = $progress ? $progress->to_array() : [];
-        $data['tracked'] = $progress !== null;
-        $data['cacherev'] = $rev;
-        $data['computed'] = time();
-        $cache->set($key, $data);
-        return $progress;
+    /**
+     * Progress for many users in a course, with one cache read and one cache write per {@see CHUNK} users.
+     *
+     * Chunks keep the time between computing an entry and storing it short: a completion in between
+     * would clear the entry before it is written.
+     *
+     * @param \stdClass $course
+     * @param int[] $userids
+     * @return array userid => progress, or null for a user completion does not track; in the order given.
+     */
+    public static function for_users(\stdClass $course, array $userids): array {
+        $cache = \cache::make('block_growth', 'progress');
+        $rev = (int)($course->cacherev ?? 0);
+        $result = [];
+        foreach (array_chunk(array_unique(array_map('intval', $userids)), self::CHUNK) as $chunk) {
+            $keys = [];
+            foreach ($chunk as $userid) {
+                $keys[$userid] = self::cache_key((int)$course->id, $userid);
+            }
+            $cached = $cache->get_many(array_values($keys));
+            $new = [];
+            foreach ($keys as $userid => $key) {
+                $data = $cached[$key] ?? false;
+                if (is_array($data) && $data['cacherev'] === $rev && $data['computed'] > time() - self::MAXAGE) {
+                    $result[$userid] = $data['tracked'] ? self::from_array($data) : null;
+                    continue;
+                }
+                $progress = self::compute($course, $userid);
+                $data = $progress ? $progress->to_array() : [];
+                $data['tracked'] = $progress !== null;
+                $data['cacherev'] = $rev;
+                $data['computed'] = time();
+                $new[$key] = $data;
+                $result[$userid] = $progress;
+            }
+            if ($new) {
+                $cache->set_many($new);
+            }
+        }
+        return $result;
     }
 
     /**

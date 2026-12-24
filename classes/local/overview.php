@@ -101,8 +101,8 @@ class overview {
      */
     public static function stage_counts(\stdClass $course, array $settings, int $groupid): array {
         $counts = array_fill(0, count(pack::get($settings['pack'])->stages), 0);
-        foreach (self::students($course, $groupid) as $student) {
-            $progress = progress::for_user($course, (int)$student->id);
+        $userids = array_column(self::students($course, $groupid), 'id');
+        foreach (progress::for_users($course, $userids) as $progress) {
             if ($progress && $progress->total > 0) {
                 $counts[stages::stage($progress, $settings)]++;
             }

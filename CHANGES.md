@@ -1,6 +1,6 @@
 # Changes
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-24)
 
 - First version: a plant that grows from seed to full tree with activity completion,
   section flowers, a dismissible course-completion celebration, optional gentle

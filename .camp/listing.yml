@@ -1,0 +1,20 @@
+# camp listing manifest: descriptive content for the plugin's page.
+# camp ingests this file at each tagged release.
+# Schema: https://camp-registry.org/schema/listing.schema.json
+name: block_growth
+summary: 'A course progress block in which a plant grows from a seed to a full tree as the student completes activities.'
+description: |
+  Each student sees their own plant, with their progress in words beside it.
+  Completed sections add flowers, and completing the course brings a small
+  celebration. A course can choose one of seven themes: tree, barnyard,
+  butterfly meadow, city skyline, dragon's nest, space colony or snowman.
+
+  Teachers see how many students are at each stage, and a class overview that
+  respects separate groups. Students never see other students' plants. On the
+  Dashboard the block shows one small plant for each course that tracks
+  completion. Optionally, a plant wilts a little when a student has completed
+  nothing for a while; growth is never lost.
+
+  Needs activity completion turned on in the course.
+labels:
+  - fully-free

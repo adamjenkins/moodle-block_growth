@@ -1,6 +1,6 @@
 # Changes
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-24)
 
 - First version: a plant that grows from seed to full tree with activity completion,
   section flowers, a dismissible course-completion celebration, optional gentle
@@ -12,3 +12,7 @@
   goose becomes a turkey. The API adds `lapselevel` to each stage row.
 - Five more themes, each with its own lapse pictures and shared scene: Butterfly meadow,
   City skyline, Dragon's nest, Space colony and Snowman.
+- The class overview, and `\block_growth\api::get_course_stages()`, read and store the
+  students' cached progress together (100 at a time) instead of one by one. The results
+  are the same.
+- Maturity is beta.

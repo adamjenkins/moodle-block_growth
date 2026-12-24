@@ -75,7 +75,7 @@ class api {
      */
     public static function get_user_stage(int $courseid, int $userid): ?array {
         $course = get_course($courseid);
-        return self::stage_for($course, $userid, self::course_settings($courseid));
+        return self::stage_for(progress::for_user($course, $userid), self::course_settings($courseid));
     }
 
     /**
@@ -92,10 +92,10 @@ class api {
             $userids = array_keys((new \completion_info($course))->get_tracked_users());
         }
         $stages = [];
-        foreach ($userids as $userid) {
-            $stage = self::stage_for($course, (int)$userid, $settings);
+        foreach (progress::for_users($course, $userids) as $userid => $progress) {
+            $stage = self::stage_for($progress, $settings);
             if ($stage !== null) {
-                $stages[(int)$userid] = $stage;
+                $stages[$userid] = $stage;
             }
         }
         return $stages;
@@ -138,15 +138,13 @@ class api {
     }
 
     /**
-     * Stage array for a user.
+     * Stage array for a user's progress.
      *
-     * @param \stdClass $course
-     * @param int $userid
+     * @param progress|null $progress Null for a user completion does not track.
      * @param array $settings
      * @return array|null
      */
-    protected static function stage_for(\stdClass $course, int $userid, array $settings): ?array {
-        $progress = progress::for_user($course, $userid);
+    protected static function stage_for(?progress $progress, array $settings): ?array {
         if (!$progress || $progress->total === 0) {
             return null;
         }

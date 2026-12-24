@@ -1,0 +1,18 @@
+{
+    "name": "adamjenkins/moodle-block_growth",
+    "description": "A Moodle course progress block in which a plant (or another theme's picture) grows as the student completes activities",
+    "type": "moodle-block",
+    "homepage": "https://github.com/adamjenkins/moodle-block_growth",
+    "support": {
+        "issues": "https://github.com/adamjenkins/moodle-block_growth/issues",
+        "source": "https://github.com/adamjenkins/moodle-block_growth"
+    },
+    "require": {
+        "moodle/moodle": ">=5.0 <5.4",
+        "moodle/composer-installer": "^1.0"
+    },
+    "extra": {
+        "installer-name": "growth"
+    },
+    "license": "GPL-3.0-or-later"
+}

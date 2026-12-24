@@ -207,6 +207,59 @@ final class progress_test extends \advanced_testcase {
         $this->assertSame(1, progress::for_user($course, (int)$student->id)->completed);
     }
 
+    public function test_many_users_match_one_by_one(): void {
+        global $DB;
+        $this->resetAfterTest();
+        [$course, $cms, $first] = $this->make_course(4);
+        $gen = $this->getDataGenerator();
+        $second = $gen->create_and_enrol($course, 'student');
+        $third = $gen->create_and_enrol($course, 'student');
+        $teacher = $gen->create_and_enrol($course, 'editingteacher');
+        $this->complete($course, $cms[0], $first);
+        $this->complete($course, $cms[1], $first);
+        $this->complete($course, $cms[2], $second);
+
+        // Two are cached already: a student and an untracked user.
+        progress::for_user($course, (int)$first->id);
+        progress::for_user($course, (int)$teacher->id);
+        $ids = [(int)$third->id, (int)$first->id, (int)$teacher->id, (int)$second->id];
+        $many = progress::for_users($course, array_merge($ids, [(string)$first->id]));
+        $this->assertSame($ids, array_keys($many), 'Everyone once, in the order asked for.');
+        $this->assertSame(0, $many[$third->id]->completed);
+        $this->assertSame(2, $many[$first->id]->completed);
+        $this->assertSame(1, $many[$first->id]->sectionscompleted);
+        $this->assertNull($many[$teacher->id]);
+        $this->assertSame(1, $many[$second->id]->completed);
+        foreach ($ids as $id) {
+            $this->assertEquals(progress::compute($course, $id), $many[$id]);
+            $this->assertEquals(progress::for_user($course, $id), $many[$id]);
+        }
+
+        // Every answer was stored: a completion written behind the API's back stays unseen until invalidated.
+        $DB->insert_record('course_modules_completion', (object)[
+            'coursemoduleid' => $cms[0]->id, 'userid' => $third->id,
+            'completionstate' => COMPLETION_COMPLETE, 'timemodified' => time(),
+        ]);
+        \cache::make('core', 'completion')->purge();
+        $this->assertSame(0, progress::for_users($course, $ids)[$third->id]->completed);
+        progress::invalidate((int)$course->id, (int)$third->id);
+        $this->assertSame(1, progress::for_users($course, $ids)[$third->id]->completed);
+
+        $this->assertSame([], progress::for_users($course, []));
+    }
+
+    public function test_more_users_than_one_chunk(): void {
+        $this->resetAfterTest();
+        [$course] = $this->make_course(1);
+        $ids = [];
+        for ($i = 0; $i <= progress::CHUNK; $i++) {
+            $ids[] = (int)$this->getDataGenerator()->create_and_enrol($course, 'student')->id;
+        }
+        $many = progress::for_users($course, $ids);
+        $this->assertSame($ids, array_keys($many));
+        $this->assertCount(progress::CHUNK + 1, array_filter($many));
+    }
+
     public function test_packs_discovered(): void {
         $packs = pack::all();
         $this->assertSame(['barnyard', 'butterfly', 'city', 'dragon', 'snowman', 'space', 'tree'], array_keys($packs));
